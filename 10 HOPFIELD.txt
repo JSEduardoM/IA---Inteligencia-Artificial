@@ -1,0 +1,114 @@
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+UNIVERSIDAD 
+NACIONAL DEL 
+ALTIPLANO
+FACULTAD DE INGENIERIA 
+ESTADÍSTICA E INFORMÁTICA
+CURSO
+MODELO HOPFIELD
+Docente
+M.Sc. Amilkar SUCASACA PACORI
+INTELIGENCIA ARTIFICIAL
+PUNO - PERÚ
+2025
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+¿Qué es el modelo de Hopfield?
+El modelo de Hopfield es un tipo de red neuronal artificial 
+recurrente, propuesta por John Hopfield en 1982, que se utiliza 
+principalmente como memoria asociativa o memoria de 
+contenido direccionable. Es decir, puede almacenar patrones 
+(imágenes, datos, señales, etc.) y recordarlos incluso si se le 
+presenta una versión incompleta o ruidosa del patrón original.
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Modelo de Hopfield
+La red de Hopfield, que recibe su nombre de John Hopfield , consta de una sola capa 
+de neuronas, donde cada neurona está conectada a todas las demás, excepto a sí 
+misma. Estas conexiones son bidireccionales y simétricas; es decir, el peso de la 
+conexión de la neurona i a la neurona j es el mismo que el de la neurona j a la neurona 
+i . Los patrones se recuperan asociativamente al fijar ciertas entradas, y la red 
+evoluciona dinámicamente para minimizar una función de energía, hacia estados de 
+energía mínima locales que corresponden a los patrones almacenados. Los patrones se 
+aprenden asociativamente (o se "almacenan") mediante un algoritmo de aprendizaje 
+hebbiano.
+Una de las características clave de las redes de Hopfield es su capacidad para recuperar 
+patrones completos a partir de entradas parciales o con ruido, lo que las hace robustas 
+ante datos incompletos o corruptos. Su conexión con la mecánica estadística, las redes 
+recurrentes y la psicología cognitiva humana ha propiciado su aplicación en diversos 
+campos, como la física , la psicología , la neurociencia y la teoría y práctica del 
+aprendizaje automático.
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Concepto básico
+Es una red totalmente conectada, donde cada neurona está conectada con todas 
+las demás, excepto consigo misma.
+Las conexiones (pesos sinápticos) son simétricas:
+La red evoluciona dinámicamente hasta alcanzar un estado estable (mínimo de 
+energía), que corresponde a un patrón almacenado.
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Funcionamiento
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Entrenamiento (almacenamiento):
+Se guardan varios patrones 
+ajustando los pesos con la regla de Hebb:
+donde:
+N: número de neuronas
+P: número de patrones almacenados
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Recuperación (recordar)
+Se presenta un patrón parcial o ruidoso 𝑋𝑖𝑛, y la red actualiza iterativamente cada 
+neurona según:
+hasta que la red llega a un estado estable (atractor), que corresponde a un patrón 
+aprendido.
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Función de energía
+Hopfield introdujo una función de energía que siempre disminuye con cada iteración:
+Cuando la red alcanza un mínimo local de energía, el sistema deja de cambiar y 
+“recuerda” un patrón almacenado.
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Aplicaciones
+• Reconocimiento de patrones (por ejemplo, imágenes binarias).
+• Corrección de errores en datos o señales.
+• Memorias asociativas (recordar una imagen a partir de 
+fragmentos).
+• Optimización combinatoria (resolver problemas tipo “viajero 
+viajante”, etc.).
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+UNIVERSIDAD NACIONAL DEL ALTIPLANO
+FACULTAD DE INGENIERÍA ESTADÍSTICA E INFORMÁTICA
+PROGRAMA DE ESTUDIOS DE INGENIERÍA ESTADÍSTICA E INFORMÁTICA
+GRACIAS
+100%
+ZeT

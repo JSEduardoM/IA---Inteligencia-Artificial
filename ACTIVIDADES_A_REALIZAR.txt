@@ -1,0 +1,6 @@
+1- Programa para reconstruir la imagen cortada
+2- Solución de Ejercicios de  redes base radial 
+3- Control de Propina (Sistemas Nebulosos)
+4- Algortimo Genetico para Maximizar
+5- Algortimo Genetico para Minimizar
+6- Redes Neuronales Convolucionales (CNN) (1 ejercicio)

@@ -1,0 +1,662 @@
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+UNIVERSIDAD 
+NACIONAL DEL 
+ALTIPLANO
+FACULTAD DE INGENIERIA 
+ESTADÍSTICA E INFORMÁTICA
+CURSO
+ALGORITMOS GENÉTICOS
+EJERCICIOS 
+MAXIMIZACIÓN Y MINIMIZACIÓN
+Docente
+M.Sc. Amilkar SUCASACA PACORI
+INTELIGENCIA ARTIFICIAL
+PUNO - PERÚ
+2025
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Componentes Clave
+Criterios de Parada
+• Número máximo de generaciones
+• Fitness objetivo alcanzado
+• Convergencia de la población
+• Tiempo límite
+• Estancamiento en la mejora
+Inicialización
+La población inicial 
+generalmente se crea 
+aleatoriamente, asegurando 
+diversidad genética.
+Función de Fitness
+Evalúa qué tan buena es cada 
+solución. Debe ser:
+• Computacionalmente 
+eficiente
+• Continua (preferiblemente)
+• Representativa del problema 
+real
+1 2 3
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Componentes Clave
+Operadores Genéticos
+• Selección
+• Cruce (Crossover)
+• Mutación
+4
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Operadores Genéticos
+Selección por Ruleta (Roulette Wheel)
+Cada individuo tiene una probabilidad de selección proporcional a su fitness.
+Fórmula:
+P(i) = fitness(i) / Σ fitness(j)
+Selección
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Operadores Genéticos
+Selección por Torneo
+Se eligen al azar k individuos y se queda el mejor.
+Probabilidad (si se considera presión selectiva)
+Si se ordenan por aptitud dentro del torneo:
+Se seleccionan k individuos aleatoriamente y el mejor de ellos 
+es elegido como padre.
+Proceso:
+1. Seleccionar k individuos al azar (usualmente k=2 o k=3)
+2. Comparar sus fitness
+3. Seleccionar el mejor
+Ventajas: Simple, no requiere ordenamiento completo, evita 
+dominancia excesiva.
+Selección por Torneo
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Operadores Genéticos
+Los individuos se 
+ordenan por fitness y se 
+asigna probabilidad según 
+su posición.
+Selección por Ranking
+Los mejores individuos pasan 
+automáticamente a la siguiente 
+generación.
+Selección Elitista
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Operadores Genéticos
+Cruce (Crossover)
+Se elige un punto k aleatorio y se intercambian segmentos.
+Cruce de Un Punto
+Ejemplo:
+Padre 1:  [1 1 0 | 1 0 1 1]
+Padre 2:  [0 1 1 | 0 1 0 0]
+--------+--------
+Hijo 1:   [1 1 0 | 0 1 0 0]
+Hijo 2:   [0 1 1 | 1 0 1 1]
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Operadores Genéticos
+Cruce (Crossover)
+Cruce de Dos Puntos
+Se eligen dos puntos k1​ <k 2 y se intercambia el segmento central.
+Ejemplo:
+Padre 1:  [1 1 | 0 1 0 | 1 1]
+Padre 2:  [0 1 | 1 0 1 | 0 0]
+-----+-------+-----
+Hijo 1:   [1 1 | 1 0 1 | 1 1]
+Hijo 2:   [0 1 | 0 1 0 | 0 0]
+Fórmula general:
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Operadores Genéticos
+Cruce (Crossover)
+Crossover uniforme
+Cada gen se hereda de un padre u otro con cierta 
+probabilidad pc (usualmente 50%).
+Fórmula:
+Ejemplo:
+Padre 1:      [1 1 0 1 0 1 1]
+Padre 2:      [0 1 1 0 1 0 0]
+Máscara: [1 0 1 1 0 1 0]
+-----------------
+Hijo:         [1 1 0 1 1 1 0]
+1 = Padre1
+0 = Padre2
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Operadores Genéticos
+Cruce (Crossover)
+Cruce Aritmético (para valores reales)
+Hijo1 = α * Padre1 + (1-α) * Padre2
+Hijo2 = α * Padre2 + (1-α) * Padre1
+donde α ∈ [0, 1]
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Operadores Genéticos
+Mutación
+Mutación Binaria (Bit Flip)
+Cada bit tiene una pequeña probabilidad de 
+cambiar. Ejemplo (probabilidad = 0.1):
+Original:  [1 1 0 1 0 1 1]
+↓       ↓
+Mutado:    [0 1 0 1 1 1 1]
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Operadores Genéticos
+Mutación
+Mutación gaussiana (para variables reales)
+Se suma ruido normal:
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Operadores Genéticos
+Mutación
+Mutación por Intercambio
+Se intercambian dos genes aleatorios (útil para 
+permutaciones).
+Ejemplo:
+Original:  [1 2 3 4 5]
+↓   ↓
+Mutado:    [1 4 3 2 5]
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Operadores Genéticos
+Mutación
+Mutación por intervalo (bounded mutation)
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Componentes Clave
+Representación y Codificación
+5
+Codificación Binaria
+Codificación Real
+Codificación de Permutaciones
+Codificación por Valor
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Representación y Codificación
+Codificación Binaria
+Representación más clásica usando cadenas de 0s y 1s.
+Ejemplo: Codificar x ∈[0, 15]
+x = 0  → 0000
+x = 7  → 0111
+x = 15 → 1111
+Conversión binaria a decimal:
+1011 = 1×2³ + 0×2² + 1×2¹ + 1×2⁰ = 8 + 0 + 2 + 1 = 11
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Representación y Codificación
+Codificación Real
+Valores directamente como números reales.
+Ejemplo:
+Cromosoma = [2.5, -1.3, 0.7, 4.2]
+Ventajas:
+• Más natural para problemas continuos
+• Mayor precisión
+• Operadores más intuitivos
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Representación y Codificación
+Codificación de Permutaciones
+Para problemas como el TSP (Problema del Viajante).
+Ejemplo: Orden de visita a 5 ciudades
+Cromosoma = [3, 1, 4, 2, 5]
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Representación y Codificación
+Codificación por Valor
+Secuencia de valores de un conjunto limitado.
+Ejemplo: Asignación de recursos
+Cromosoma = [A, B, A, C, B]
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+APLICACIONES PRACTICAS
+Optimización de Funciones 
+Matemáticas
+• Maximización/minimización de 
+funciones complejas
+• Búsqueda de óptimos globales
+• Calibración de parámetros
+Problema del Viajante (TSP)
+Encontrar la ruta más corta que visita todas las 
+ciudades exactamente una vez.
+Representación: Permutación de ciudades 
+Fitness: Distancia total (minimizar)
+Diseño y Optimización
+• Diseño de circuitos
+• Optimización de estructuras
+• Diseño de redes
+• Configuración de sistemas
+Machine Learning
+• Selección de características
+• Optimización de hiperparámetros
+• Diseño de arquitecturas de redes neuronales
+• Aprendizaje de reglas
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+APLICACIONES PRACTICAS
+Scheduling y Planificación
+• Asignación de recursos
+• Planificación de horarios
+• Optimización de rutas de vehículos
+• Gestión de proyectos
+Problemas Combinatoriales
+• Problema de la mochila (Knapsack)
+• Coloreado de grafos
+• Empaquetamiento (Bin Packing)
+• Satisfacción de restricciones
+Bioinformática
+• Alineamiento de secuencias
+• Plegamiento de proteínas
+• Diseño de fármacos
+• Análisis de expresión genética
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Ejercicios
+Maximizar 
+f(x) = x² en [0, 31]
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Ejercicio 1: Maximizar f(x) = x² en [0, 31]
+Datos del Problema
+• Función objetivo: f(x) = x²
+• Dominio: x ∈[0, 31]
+• Codificación: Binaria de 5 bits (2⁵ = 32 valores)
+• Población: 4 individuos
+• Probabilidad de cruce: 100%
+• Probabilidad de mutación: 0.05 por bit
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Ejercicio 1: Maximizar f(x) = x² en [0, 31]
+1
+PASO
+Población Inicial 
+(Generación 0)
+Individuo Cromosoma Valor x Fitness f(x)
+1 01101 13 169
+2 11000 24 576
+3 01000 8 64
+4 10011 19 361
+Conversión binaria a decimal:
+• 01101 = 0×16 + 1×8 + 1×4 + 0×2 + 1×1 = 13
+• 11000 = 1×16 + 1×8 + 0×4 + 0×2 + 0×1 = 24
+Fitness total: 169 + 576 + 64 + 361 = 1170
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Ejercicio 1: Maximizar f(x) = x² en [0, 31]
+2
+PASO
+Selección 
+(Ruleta)
+Calculamos probabilidades:
+• P₁ = 169/1170 = 0.144 (14.4%)
+• P₂ = 576/1170 = 0.492 (49.2%)
+• P₃ = 64/1170   = 0.055 (5.5%)
+• P₄ = 361/1170 = 0.308 (30.8%)
+Simulamos ruleta con números aleatorios:
+• R₁ = 0.45 → Selecciona Individuo 2 (11000)
+• R₂ = 0.80 → Selecciona Individuo 4 (10011)
+• R₃ = 0.15 → Selecciona Individuo 2 (11000)
+• R₄ = 0.35 → Selecciona Individuo 4 (10011)
+Pool de reproducción:
+• Padre A: 11000
+• Padre B: 10011
+• Padre C: 11000
+• Padre D: 10011
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Ejercicio 1: Maximizar f(x) = x² en [0, 31]
+3
+PASO
+Cruce
+(Un Punto)
+Pareja 1: A y B
+• Punto de cruce: posición 3
+Padre A:  [1 1 0 | 0 0]    Padre B:  [1 0 0 | 1 1]
+-------+----- -------+-----
+Hijo 1:   [1 1 0 | 1 1]    Hijo 2:   [1 0 0 | 0 0]
+• Hijo 1: 11011 = 27
+• Hijo 2: 10000 = 16
+Pareja 2: C y D
+• Punto de cruce: posición 2
+Padre C:  [1 1 | 0 0 0]    Padre D:  [1 0 | 0 1 1]
+----+--------- ----+---------
+Hijo 3:   [1 1 | 0 1 1]    Hijo 4:   [1 0 | 0 0 0]
+• Hijo 3: 11011 = 27
+• Hijo 4: 10000 = 16
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Ejercicio 1: Maximizar f(x) = x² en [0, 31]
+4
+PASO
+Mutación
+Aplicamos mutación con p = 0.05 por bit 
+(20 bits totales × 0.05 = ~1 mutación esperada)
+Supongamos que el bit 4 del Hijo 1 muta:
+Hijo 1:  [1 1 0 1 1]  →  [1 1 0 0 1]
+27            →  25
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Ejercicio 1: Maximizar f(x) = x² en [0, 31]
+5
+PASO
+Nueva 
+Generación
+Individuo Cromosoma Valor x Fitness f(x)
+1 11001 25 625
+2 10000 16 256
+3 11011 27 729
+4 10000 16 256
+Mejor fitness: 729 (x = 27) 
+Fitness promedio: (625 + 256 + 729 + 256) / 4 = 466.5
+Comparación
+Generación Mejor Fitness Fitness Promedio
+0 576 292.5
+1 729 466.5
+¡Mejora del 26.6% en una generación!
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Ejercicio 1: Maximizar f(x) = x² en [0, 31]
+¿Qué significa el resultado del algoritmo genético?
+Cuando aplicas un AG para maximizar
+El algoritmo produce una secuencia de generaciones donde cada generación intenta 
+mejorar la anterior.
+El objetivo real del AG
+El objetivo es encontrar el valor de x dentro del intervalo que haga que f(x) sea lo 
+más grande posible.
+Matemáticamente, ya sabemos cuál es el mejor:
+• El máximo valor de x en el intervalo es 31
+• Entonces el máximo de la función es:
+Ese es el resultado ideal que el algoritmo busca alcanzar.
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Ejercicio 1: Maximizar f(x) = x² en [0, 31]
+¿Qué significa cada resultado por generación?
+Generación Mejor Fitness Fitness Promedio
+0 576 292.5
+1 729 466.5
+Generación 0
+• El mejor individuo tenía un valor de fitness = 576
+• Como la función es x^2, eso significa:
+Entonces en esa generación, el mejor x encontrado fue 24.
+Generación 1
+• Ahora el mejor individuo tiene fitness = 729
+• Entonces:
+El algoritmo ya encontró un valor mejor:
+pasó de 24 a 27 como mejor solución.
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Ejercicio 1: Maximizar f(x) = x² en [0, 31]
+¿Qué significa el resultado en términos de comportamiento del AG?
+El resultado muestra que:
+• El AG está funcionando correctamente
+Porque en pocas generaciones ya se está acercando al óptimo.
+• La población está evolucionando hacia mejores soluciones
+El fitness promedio también sube de 292.5 a 466.5.
+Eso indica que no solo el mejor individuo mejora, sino la población completa.
+• La convergencia aún no ha terminado
+El mejor fitness posible es 961, y actualmente solo llegó a 729, así que todavía puede mejorar.
+• La tendencia indica que seguimos acercándonos al máximo global
+Si continuamos con más generaciones, es muy probable que el AG encuentre:
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Ejercicio 1: Maximizar f(x) = x² en [0, 31]
+El resultado significa que el algoritmo genético está 
+mejorando la calidad de las soluciones en cada generación y 
+se está acercando al valor óptimo de la función, mostrando 
+una mejora significativa en muy pocas iteraciones.
+INTERPRETACIÓN
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Ejercicio
+Minimizar f(x) = (x-5)² en [0, 31]
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Ejercicio: Minimizar f(x) = (x-5)² en [0, 31]
+Objetivo
+Encontrar x que minimice la distancia al punto 5. Óptimo esperado: x = 5, f(5) = 0
+Configuración
+• Codificación : Binaria 5 bits
+• Población : 6 individuos
+• Selección : Torneo (k=2)
+• Cruce : Dos puntos
+• Probabilidad cruce : 80%
+• Probabilidad mutación : 0.02
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Ejercicio: Minimizar f(x) = (x-5)² en [0, 31]
+1
+PASO
+Población
+Inicial
+ID Cromosoma x f(x) = (x-5)²
+1 00011 3 4
+2 10100 20 225
+3 00101 5 0
+4 01111 15 100
+5 00111 7 4
+6 11010 26 441
+Nota: 
+Para minimización, podemos usar fitness = 1/(1+f(x)) o 
+simplemente seleccionar los de menor valor.
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Ejercicio: Minimizar f(x) = (x-5)² en [0, 31]
+2
+PASO
+Selección por 
+Torneo
+Torneo 1: Compara 3 vs 20 → Elige 3 (menor f(x)) 
+Torneo 2: Compara 5 vs 15 → Elige 5 
+Torneo 3: Compara 7 vs 26 → Elige 7 
+Torneo 4: Compara 3 vs 20 → Elige 3 
+Torneo 5: Compara 5 vs 15 → Elige 5 
+Torneo 6: Compara 7 vs 26 → Elige 7
+Padres seleccionados:
+P1: 00011 (3)
+P2: 00101 (5)
+P3: 00111 (7)
+P4: 00011 (3)
+P5: 00101 (5)
+P6: 00111 (7)
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Ejercicio: Minimizar f(x) = (x-5)² en [0, 31]
+3
+PASO
+Cruce de Dos 
+Puntos
+Pareja 1: P1 y P2 (puntos 1 y 3)
+P1: [0 | 00 | 11]    P2: [0 | 01 | 01]
+-+----+-- -+----+--
+H1: [0 | 01 | 11]    H2: [0 | 00 | 01]
+• H1: 00111 = 7
+• H2: 00001 = 1
+Pareja 2: P3 y P4 (puntos 2 y 4)
+P3: [00 | 11 | 1]    P4: [00 | 01 | 1]
+---+----+- ---+----+-
+H3: [00 | 01 | 1]    H4: [00 | 11 | 1]
+• H3: 00011 = 3
+• H4: 00111 = 7
+Pareja 3: P5 y P6 (no cruzan - 20% probabilidad)
+• H5: 00101 = 5
+• H6: 00111 = 7
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Ejercicio: Minimizar f(x) = (x-5)² en [0, 31]
+4
+PASO
+Evaluación 
+Nueva 
+Generación
+ID Cromosoma x f(x)
+1 00111 7 4
+2 00001 1 16
+3 00011 3 4
+4 00111 7 4
+5 00101 5 * 0 *
+6 00111 7 4
+Mejor solución: x = 5, f(5) = 0 (¡ÓPTIMO ENCONTRADO!)
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Ejercicio: Minimizar f(x) = (x-5)² en [0, 31]
+¿Cuál es el objetivo del algoritmo?
+El algoritmo genético busca encontrar el valor de x que minimice la función.
+Esta función es un paraboloide con su mínimo exacto en:
+Ese es el óptimo global.
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Ejercicio: Minimizar f(x) = (x-5)² en [0, 31]
+¿Qué significan los individuos y sus valores?
+ID Cromosoma x f(x) = (x-5)²
+1 00011 3 4
+2 10100 20 225
+3 00101 5 0
+4 01111 15 100
+5 00111 7 4
+6 11010 26 441
+Cada fila representa un individuo de la población del algoritmo genético.
+• El cromosoma es un número en binario de 5 bits.
+• Se decodifica para obtener el valor x.
+• Luego se calcula cuán buena es la solución mediante:
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Ejercicio: Minimizar f(x) = (x-5)² en [0, 31]
+¿Qué significa el resultado x = 5, f(5)=0?
+Significa que el AG encontró la mejor solución posible, el óptimo global.
+La función:
+tiene su mínimo en x=5
+Cualquier otro valor distinto de 5 genera un resultado mayor:
+Pero:
+Si x = 5 → f(5) = 0, y ese es el resultado más bajo posible
+(0 es el número mínimo que puede devolver una función cuadrática de esta forma).
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Ejercicio: Minimizar f(x) = (x-5)² en [0, 31]
+¿Qué significa dentro del contexto del AG?
+El resultado significa que:
+• El algoritmo convergió perfectamente
+El algoritmo encontró el valor exacto que minimiza la función.
+• Se alcanzó el mejor individuo posible
+El cromosoma 00101 se decodificó a:
+00101 binario
+= 0(16) + 0(8) + 1(4) + 0(2) + 1(1) 
+= 4 + 1 
+= 5
+• La función objetivo vale cero
+= (5 - 5)^2 = 0
+No existe un valor más bajo que cero.
+Por eso dice  ¡ÓPTIMO ENCONTRADO!
+• El AG no necesita continuar más generaciones
+Como ya encontró la solución exacta, cualquier otra generación no puede mejorar el resultado.
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Ejercicio: Minimizar f(x) = (x-5)² en [0, 31]
+INTERPRETACIÓN
+El algoritmo genético probó varios valores de x, y entre todos 
+ellos encontró el único número que hace que la función dé 
+como resultado 0, que es el valor mínimo posible.
+Ese número es 5.
+Por eso se considera que encontró la mejor solución con éxito.
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+UNIVERSIDAD NACIONAL DEL ALTIPLANO
+FACULTAD DE INGENIERÍA ESTADÍSTICA E INFORMÁTICA
+PROGRAMA DE ESTUDIOS DE INGENIERÍA ESTADÍSTICA E INFORMÁTICA
+GRACIAS
+100%
+ZeT

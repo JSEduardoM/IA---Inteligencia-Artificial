@@ -1,0 +1,253 @@
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+UNIVERSIDAD 
+NACIONAL DEL 
+ALTIPLANO
+FACULTAD DE INGENIERIA 
+ESTADÍSTICA E INFORMÁTICA
+CURSO
+ALGORITMOS GENÉTICOS
+Docente
+M.Sc. Amilkar SUCASACA PACORI
+INTELIGENCIA ARTIFICIAL
+PUNO - PERÚ
+2025
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Algoritmos Genéticos
+Desde los albores de la informática, los científicos informáticos
+han buscado inspiración en la naturaleza para resolver
+problemas complejos. Uno de los frutos más fascinantes de
+esta búsqueda es el desarrollo de los Algoritmos Genéticos
+(AG). Estos algoritmos, inspirados en la evolución biológica, han
+demostrado ser una poderosa herramienta para encontrar
+soluciones óptimas en una variedad de problemas, desde la
+optimización de funciones hasta el diseño de redes neuronales.
+En esta entrada, exploraremos desde sus fundamentos hasta
+sus aplicaciones más avanzadas, abordando su historia, su
+formalización matemática, y los diversos métodos que
+conforman esta técnica de búsqueda y optimización.
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Historia
+En los años 1970, de la mano de John Henry Holland, surgió una de las 
+líneas más prometedoras de la inteligencia artificial, la de los algoritmos 
+genéticos, (AG).​ Son llamados así porque se inspiran en la evolución 
+biológica y su base genético-molecular.
+Estos algoritmos hacen evolucionar una población de individuos 
+sometiéndola a acciones aleatorias, semejantes a las que actúan en la 
+evolución biológica (mutaciones y recombinaciones genéticas), así como 
+también a una selección. De acuerdo con algún criterio, se decide cuáles 
+son los individuos más adaptados, que sobreviven, y cuáles son los 
+menos aptos, que son descartados.
+Los algoritmos genéticos se enmarcan dentro de los algoritmos 
+evolutivos, que incluyen también las estrategias evolutivas, la 
+programación evolutiva y la programación genética.
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+¿Qué es un Algoritmo Genéticos?
+Un Algoritmo Genético (AG) es una técnica de resolución de problemas que se 
+inspira en la evolución biológica como estrategia para la resolución, 
+englobándose dentro de lo que antes hemos denominado técnicas basadas en 
+poblaciones. Dado un problema específico a resolver, la entrada del AG es un 
+conjunto de soluciones potenciales a ese problema, codificadas de alguna 
+manera, y una métrica llamada función de aptitud, o fitness, que permite 
+evaluar cuantitativamente la bondad de cada solución candidata
+A partir de ahí, AG evalúa cada candidata de acuerdo con la función de 
+aptitud. Por supuesto, se debe tener en cuenta que estas primeras candidatas 
+mostrarán baja eficiencia con respecto a la resolución del problema, y la 
+mayoría no funcionarán en absoluto. Sin embargo, por puro azar, unas pocas 
+pueden ser prometedoras, pudiendo mostrar algunas características que 
+muestren, aunque solo sea de una forma débil e imperfecta, cierta capacidad 
+de solución del problema.
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+¿Qué es un Algoritmo Genéticos?
+Estas candidatas prometedoras se conservan y se les permite 
+reproducirse. Se realizan múltiples copias de ellas, pero estas copias 
+no son perfectas, sino que se les introducen algunos cambios 
+aleatorios durante el proceso de copia, a modo de las mutaciones 
+que pueden sufrir los descendientes de una población. Luego, esta 
+descendencia digital prosigue con la siguiente generación, 
+formando un nuevo conjunto de soluciones candidatas, y son de 
+nuevo sometidas a una ronda de evaluación de aptitud. Las 
+candidatas que han empeorado o no han mejorado con las 
+mutaciones son eliminadas de nuevo; pero, de nuevo, por puro 
+azar, las variaciones aleatorias introducidas en la población pueden 
+haber mejorado a algunos individuos, convirtiéndolos en mejores 
+soluciones del problema, más completas o más eficientes. El 
+proceso se repite las iteraciones que haga falta, hasta que 
+obtengamos soluciones suficientemente buenas para nuestros 
+propósitos. Puede mejorarse el proceso de evolución permitiendo 
+que las características individuales de las soluciones se combinen 
+por medio de operaciones de cruzamiento para generar nuevos 
+descendientes (simulando lo que sería la reproducción sexual).
+Los Algoritmos Genéticos (AG) son técnicas de búsqueda y 
+optimización basadas en los principios de la evolución 
+natural y la genética.
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Función
+Los algoritmos genéticos (AG) funcionan entre el 
+conjunto de soluciones de un problema llamado 
+fenotipo, y el conjunto de individuos de una 
+población natural, codificando la información de 
+cada solución en una cadena, generalmente 
+binaria, llamada cromosoma. Los símbolos que 
+forman la cadena son llamados genes. Cuando la 
+representación de los cromosomas se hace con 
+cadenas de dígitos binarios se le conoce como 
+genotipo. Los cromosomas evolucionan a través de 
+iteraciones, llamadas generaciones. En cada 
+generación, los cromosomas son evaluados usando 
+alguna medida de aptitud. Las siguientes 
+generaciones (nuevos cromosomas), son 
+generadas aplicando los operadores genéticos 
+repetidamente, siendo estos los operadores de 
+selección, cruzamiento, mutación y reemplazo.
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Características principales
+• Son algoritmos de búsqueda estocástica (usan aleatoriedad controlada)
+• Trabajan con una población de soluciones (no una solución individual)
+• Usan información de fitness (aptitud) para guiar la búsqueda
+• No requieren conocimiento específico del dominio del problema
+• Son especialmente útiles para problemas NP-difíciles
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Cuándo usar estos algoritmos
+Los algoritmos genéticos son de probada eficacia en caso de querer 
+calcular funciones no derivables (o de derivación muy compleja) aunque 
+su uso es posible con cualquier función.
+Deben tenerse en cuenta también las siguientes consideraciones:
+• Si la función a optimizar tiene muchos máximos/mínimos locales se 
+requerirán más iteraciones del algoritmo para "asegurar" el 
+máximo/mínimo global.
+• Si la función a optimizar contiene varios puntos muy cercanos en 
+valor al óptimo, solamente podemos "asegurar" que encontraremos 
+uno de ellos (no necesariamente el óptimo).
+Situaciones ideales:
+• Espacios de búsqueda grandes y complejos
+• Múltiples óptimos locales
+• No se dispone de información de gradientes
+• Problemas discretos o combinatorios
+• Espacios de búsqueda no convexos o discontinuos
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+TERMINOLOGÍA BÁSICA
+• Individuo (Cromosoma): Una solución candidata al problema, representada como 
+una cadena de genes.
+• Gen: Unidad básica de información que representa una característica de la solución.
+• Población: Conjunto de individuos que evolucionan juntos.
+• Fitness (Aptitud): Medida de qué tan buena es una solución para resolver el 
+problema.
+• Generación: Iteración completa del algoritmo donde se crea una nueva población.
+• Genotipo: Representación codificada de la solución (cromosoma).
+• Fenotipo: Representación real o interpretación del genotipo.
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+ANALOGÍA CON LA BIOLOGÍA
+CONCEPTO BIOLÓGICO CONCEPTO EN AG
+Organismo Solución candidata
+Cromosoma Cadena de bits/valores
+Gen Bit o característica
+Alelo Valor del gen
+Población Conjunto de soluciones
+Fitness Calidad de la solución
+Selección natural Selección de padres
+Reproducción Generación de descendencia
+Mutación Cambio aleatorio
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+FUNCIONAMIENTO DE ALGORITMOS GENÉTICOS
+Estructura General
+INICIO
+1. Inicializar población aleatoria
+2. Evaluar fitness de cada individuo
+3. MIENTRAS (no se cumpla criterio de parada) HACER:
+a. Seleccionar padres
+b. Aplicar cruce (crossover)
+c. Aplicar mutación
+d. Evaluar fitness de descendencia
+e. Seleccionar nueva generación (reemplazo)
+f. Incrementar contador de generación
+4. Retornar mejor solución encontrada
+FIN
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+FUNCIONAMIENTO DE ALGORITMOS GENÉTICOS
+[Población Inicial]
+↓
+[Evaluación]
+↓
+¿Criterio de parada? → SÍ → [Mejor Solución]
+↓ NO
+[Selección]
+↓
+[Cruce]
+↓
+[Mutación]
+↓
+[Nueva Población]
+↓
+(volver a Evaluación)
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+COMPONENTES CLAVE
+La población inicial generalmente 
+se crea aleatoriamente, asegurando 
+diversidad genética.
+INICIALIZACIÓN
+Evalúa qué tan buena es cada solución. Debe ser:
+• Computacionalmente eficiente
+• Continua (preferiblemente)
+• Representativa del problema real
+FUNCIÓN DE FITNESS
+• Número máximo de generaciones
+• Fitness objetivo alcanzado
+• Convergencia de la población
+• Tiempo límite
+• Estancamiento en la mejora
+CRITERIOS DE PARADA
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+UNIVERSIDAD NACIONAL DEL ALTIPLANO
+FACULTAD DE INGENIERÍA ESTADÍSTICA E INFORMÁTICA
+PROGRAMA DE ESTUDIOS DE INGENIERÍA ESTADÍSTICA E INFORMÁTICA
+GRACIAS
+100%
+ZeT

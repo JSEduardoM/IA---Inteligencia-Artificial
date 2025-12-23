@@ -1,0 +1,333 @@
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+UNIVERSIDAD 
+NACIONAL DEL 
+ALTIPLANO
+FACULTAD DE INGENIERIA 
+ESTADÍSTICA E INFORMÁTICA
+CURSO
+REDES NEURONALES
+Docente
+M.Sc. Amilkar SUCASACA PACORI
+INTELIGENCIA ARTIFICIAL
+PUNO - PERÚ
+2025
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+¿Qué son las redes neuronales?
+Una red neuronal es un programa o modelo de machine 
+learning que toma decisiones de manera similar al cerebro 
+humano, mediante el uso de procesos que imitan la forma en 
+que las neuronas biológicas trabajan juntas para identificar 
+fenómenos, sopesar opciones y llegar a conclusiones.
+Cada red neuronal consta de capas de nodos o neuronas 
+artificiales:
+• Una capa de entrada
+• Una o más capas ocultas
+• Una capa de salida.
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+¿Qué son las redes neuronales?
+Cada nodo se conecta a otros y tiene su propia 
+ponderación y umbral asociados. Si la salida de 
+cualquier nodo individual está por encima del 
+valor del umbral especificado, ese nodo se activa 
+y envía datos a la siguiente capa de la red. De lo 
+contrario, no se pasa ningún dato a la siguiente 
+capa de la red.
+Las redes neuronales se basan en datos de 
+entrenamiento para aprender y mejorar su precisión 
+con el tiempo. Una vez que se ajustan para 
+obtener precisión, son herramientas poderosas 
+en las ciencias informáticas y la inteligencia 
+artificial, lo que nos permite clasificar y agrupar 
+datos a alta velocidad.
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+¿Cómo funcionan las redes neuronales artificiales?
+los seres humanos tienen en el cerebro que están compuestas de 
+dendritas, el soma y el axón. Las dendritas en su caso son las encargadas 
+de captar los impulsos nerviosos emitidos por otras neuronas y estos 
+impulsos se procesan en el soma transmitiéndose a través del axón que 
+emite un impulso nervioso hacia neuronas cercanas.
+Al igual que nuestro cerebro está compuesto por neuronas 
+interconectadas entre sí, en una red neuronal artificial formada por 
+neuronas artificiales también, se trata de agrupaciones y conexiones de 
+neuronas en niveles que se denominan capas. Estas capas son un 
+conjunto de neuronas cuyas entradas provienen de una capa anterior y las 
+salidas son la entrada de una capa posterior.
+ARQUITECTURA DE UNA RED 
+NEURONAL SIMPLE
+ARQUITECTURA DE UNA RED 
+NEURONAL PROFUNDA
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Arquitectura de una red neuronal simple
+Una red neuronal básica tiene neuronas artificiales interconectadas en tres capas:
+La información del mundo 
+exterior entra en la red neuronal 
+artificial desde la capa de 
+entrada. Los nodos de entrada 
+procesan los datos, los analizan 
+o los clasifican y los pasan a la 
+siguiente capa.
+Las capas ocultas toman su 
+entrada de la capa de entrada 
+o de otras capas ocultas. Las 
+redes neuronales artificiales 
+pueden tener una gran 
+cantidad de capas ocultas. 
+Cada capa oculta analiza la 
+salida de la capa anterior, la 
+procesa aún más y la pasa a la 
+siguiente capa.
+La capa de salida proporciona el resultado 
+final de todo el procesamiento de datos que 
+realiza la red neuronal artificial. Puede tener 
+uno o varios nodos. Por ejemplo, si tenemos 
+un problema de clasificación binaria (sí/no), la 
+capa de salida tendrá un nodo de salida que 
+dará como resultado 1 o 0. Sin embargo, si 
+tenemos un problema de clasificación 
+multiclase, la capa de salida puede estar 
+formada por más de un nodo de salida.
+Capa de entrada Capa oculta Capa de salida
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Arquitectura de una red neuronal profunda
+Las redes neuronales profundas, o redes de aprendizaje 
+profundo, tienen varias capas ocultas con millones de 
+neuronas artificiales conectadas entre sí. Un número, 
+denominado peso, representa las conexiones entre un 
+nodo y otro. El peso es un número positivo si un nodo 
+estimula a otro, o negativo si un nodo suprime a otro. 
+Los nodos con valores de peso más altos tienen mayor 
+influencia en los demás nodos.
+En teoría, las redes neuronales profundas pueden 
+asignar cualquier tipo de entrada a cualquier tipo de 
+salida. Sin embargo, también necesitan mucho más 
+entrenamiento en comparación con otros métodos de 
+machine learning. Necesitan millones de ejemplos de 
+datos de entrenamiento en lugar de los cientos o miles 
+que podría necesitar una red más simple.
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+¿Por qué son importantes las redes neuronales?
+Las redes neuronales pueden ayudar a las computadoras a tomar decisiones 
+inteligentes con asistencia humana limitada. Esto se debe a que pueden 
+aprender y modelar las relaciones entre los datos de entrada y salida que no 
+son lineales y que son complejos. Por ejemplo, pueden realizar las siguientes 
+tareas.
+Hacer generalizaciones y sacar conclusiones
+Las redes neuronales pueden comprender datos no estructurados y hacer 
+observaciones generales sin un entrenamiento explícito. Por ejemplo, 
+pueden reconocer que dos oraciones de entrada diferentes tienen un 
+significado similar:
+• ¿Puede explicarme cómo hacer el pago?
+• ¿Cómo puedo transferir dinero?
+Una red neuronal sabría que ambas oraciones significan lo mismo. O sería 
+capaz de reconocer, en términos generales, que Baxter Road es un lugar, pero 
+que Baxter Smith es el nombre de una persona.
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Tipos de redes neuronales
+Las redes neuronales se pueden clasificar en diferentes tipos, que se utilizan para diferentes propósitos. Si bien 
+esta no es una lista completa de tipos, la siguiente sería representativa de los tipos más comunes de redes 
+neuronales que encontrará para sus casos de uso comunes:
+Redes neuronales de 
+retroalimentación
+Redes neuronales 
+convolucionales
+Redes neuronales 
+recurrentes
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Redes neuronales de retroalimentación
+Las redes neuronales de retroalimentación, o perceptrones multicapa 
+(MLP), son en lo que nos hemos centrado principalmente en este 
+artículo. Se componen de una capa de entrada, una capa o capas ocultas 
+y una capa de salida.
+Si bien estas redes neuronales también se conocen comúnmente como 
+MLP , es importante tener en cuenta que en realidad están compuestas 
+por neuronas sigmoides, no por perceptrones, ya que la mayoría de los 
+problemas del mundo real no son lineales. Por lo general, los datos se 
+introducen en estos modelos para entrenarlos, y son la base de la visión 
+artificial, el procesamiento del lenguaje natural y otras redes 
+neuronales.
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Redes neuronales convolucionales
+Las redes neuronales convolucionales (CNN) son 
+similares a las redes de retroalimentación, pero 
+generalmente se utilizan para el reconocimiento 
+de imágenes, el reconocimiento de patrones o la 
+visión artificial. Estas redes aprovechan los 
+principios del álgebra lineal, en particular la 
+multiplicación de matrices, para identificar 
+patrones dentro de una imagen.
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Redes neuronales recurrentes
+Las redes neuronales recurrentes (RNN) se identifican por sus 
+ciclos de retroalimentación. Estos algoritmos de aprendizaje se 
+aprovechan principalmente cuando se utilizan datos de series 
+de tiempo para hacer predicciones sobre resultados futuros, 
+como predicciones del mercado de valores o pronósticos de 
+ventas.
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Diferencia entre redes neuronales y deep learning
+El deep learning y las redes neuronales tienden a usarse 
+indistintamente en la conversación, lo que puede resultar 
+confuso. Como resultado, vale la pena señalar que lo 
+"profundo" en el deep learning simplemente se refiere a 
+la profundidad de las capas en una red neuronal.
+Una red neuronal que consta de más de tres capas (que 
+incluirían las entradas y la salida) puede considerarse un 
+algoritmo de deep learning. Una red neuronal que solo 
+tiene dos o tres capas es solo una red neuronal básica.
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+¿Para qué se utilizan las redes neuronales?
+Las redes neuronales están presentes en varios casos de uso en muchos sectores, como los 
+siguientes:
+• Diagnóstico médico mediante la clasificación de imágenes médicas
+• Marketing orientado mediante el filtrado de redes sociales y el análisis de datos de 
+comportamiento
+• predicciones financieras mediante el procesamiento de datos históricos de instrumentos 
+financieros
+• Previsión de la carga eléctrica y la demanda de energía
+• Proceso y control de calidad
+• Identificación de compuestos químicos
+A continuación, presentamos cuatro de las aplicaciones más importantes de las redes 
+neuronales.
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+¿Para qué se utilizan las redes neuronales?
+Visión artificial
+Reconocimiento de voz
+Procesamiento del lenguaje natural
+Motores de recomendaciones
+La visión artificial es la capacidad 
+que tienen las computadoras para 
+extraer información y 
+conocimientos de imágenes y 
+videos.
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+VISIÓN ARTIFICIAL
+La visión artificial es la capacidad que tienen las computadoras para 
+extraer información y conocimientos de imágenes y videos. Con las 
+redes neuronales, las computadoras pueden distinguir y reconocer 
+imágenes de forma similar a los humanos. La visión artificial tiene 
+varias aplicaciones, como las siguientes:
+• Reconocimiento visual en los vehículos autónomos para que puedan 
+reconocer las señales de tráfico y a otros usuarios del camino
+• Moderación de contenido para eliminar de forma automática los 
+contenidos inseguros o inapropiados de los archivos de imágenes y 
+videos
+• Reconocimiento facial para identificar rostros y reconocer atributos 
+como ojos abiertos, gafas y vello facial
+• Etiquetado de imágenes para identificar logotipos de marcas, ropa, 
+equipos de seguridad y otros detalles de la imagen
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+RECONOCIMIENTO DE VOZ
+Las redes neuronales pueden analizar el habla humana a pesar de los 
+diferentes patrones de habla, el tono, el idioma y el acento. Los asistentes 
+virtuales como Amazon Alexa y el software de transcripción automática 
+utilizan el reconocimiento de voz para realizar tareas como las siguientes:
+Asistir a los agentes de los centros de llamadas y clasificar las llamadas de 
+forma automática
+Convertir las conversaciones clínicas en documentación en tiempo real
+Subtitular con precisión videos y grabaciones de reuniones para 
+aumentar el alcance del contenido
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Procesamiento del lenguaje natural
+El procesamiento de lenguaje natural (PLN) es la capacidad de procesar 
+texto natural creado por humanos. Las redes neuronales ayudan a las 
+computadoras a obtener información y significado a partir de los datos y 
+los documentos de texto. El PLN está presente en varios casos de uso, 
+entre los que se incluyen los siguientes:
+• Chatbots y agentes virtuales automatizados
+• Organización y clasificación automáticas de datos escritos
+• Análisis de inteligencia empresarial de documentos con formato largo, 
+como emails y formularios
+• Indexación de frases clave que indican sentimientos, como los 
+comentarios positivos y negativos en las redes sociales
+• Resumen de documentos y producción de artículos para un tema 
+determinado
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Motores de recomendaciones
+Las redes neuronales pueden hacer un seguimiento de la actividad del 
+usuario para elaborar recomendaciones personalizadas. También pueden 
+analizar todo el comportamiento de los usuarios y descubrir productos o 
+servicios nuevos que interesen a un usuario específico. 
+Por ejemplo, CURALATE, una empresa emergente con sede en Filadelfia, 
+ayuda a las marcas a convertir las publicaciones en las redes sociales en 
+ventas. Las marcas utilizan el servicio de etiquetado inteligente de productos 
+(IPT) de Curalate para automatizar la recopilación y la selección del 
+contenido social que generan los usuarios. El IPT utiliza las redes neuronales 
+para encontrar y recomendar de forma automática productos relevantes 
+para la actividad del usuario en las redes sociales. Los consumidores no 
+tienen que buscar en los catálogos en línea para encontrar un producto 
+específico a partir de una imagen en las redes sociales. 
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+UNIVERSIDAD NACIONAL DEL ALTIPLANO
+FACULTAD DE INGENIERÍA ESTADÍSTICA E INFORMÁTICA
+PROGRAMA DE ESTUDIOS DE INGENIERÍA ESTADÍSTICA E INFORMÁTICA
+GRACIAS
+100%
+ZeT

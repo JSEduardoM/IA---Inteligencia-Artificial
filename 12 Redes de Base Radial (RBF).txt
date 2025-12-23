@@ -1,0 +1,622 @@
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+UNIVERSIDAD 
+NACIONAL DEL 
+ALTIPLANO
+FACULTAD DE INGENIERIA 
+ESTADÍSTICA E INFORMÁTICA
+CURSO
+REDES DE FUNCIONES DE BASE 
+RADIAL (RBF)
+Radial Basis Function Networks
+Docente
+M.Sc. Amilkar SUCASACA PACORI
+INTELIGENCIA ARTIFICIAL
+PUNO - PERÚ
+2025
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+¿QUÉ SON REDES DE BASE RADIAL (RBF)?
+Una red neuronal de función de base radial se define como un tipo de red neuronal de propagación hacia 
+adelante utilizada para mapear funciones de vectores de entrada a números reales. Utiliza nodos kernel, 
+funciones de transformación no lineales y pesos para simplificar el entrenamiento, reducir los errores de 
+extrapolación y mejorar la fiabilidad en comparación con otros tipos de redes neuronales.
+Las redes de base radial son un tipo de redes de neuronas artificiales que calculan la salida de la función en 
+función de la distancia a un punto denominado centro. Al igual que con los perceptrones multicapa, sirven 
+como aproximadores universales.
+1
+2
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+INTRODUCCIÓN
+Las Redes de Funciones de Base Radial 
+(RBF) son un tipo de red neuronal 
+artificial que utiliza funciones de base 
+radial como funciones de activación. 
+Fueron introducidas por Broomhead y 
+Lowe en 1988 y se caracterizan por su 
+arquitectura de tres capas y su 
+capacidad de aproximación universal.
+Radial Basis Function Networks (RBF)
+Redes de Funciones de Base Radial (RBF)
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+ARQUITECTURA DE UNA RED RBF
+Una red RBF típica consta de tres capas:
+1. Capa de Entrada: Recibe el vector de entrada x ∈ ℝⁿ
+2. Capa Oculta (Radial): Contiene neuronas con funciones de 
+base radial
+3. Capa de Salida: Combina linealmente las salidas de la capa 
+oculta
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+FUNCIÓN MATEMÁTICA
+La función de base radial es una función que calcula la distancia euclideana de un vector de 
+entrada x respecto de un centro c, de tal manera que resulta la siguiente función:
+cada neurona de la capa de entrada le corresponde una función de base radial Φ(x) y un peso de salida wi. El 
+patrón de salida ingresa a una neurona de salida que suma las entradas y da como resultado una salida. La 
+función de una red RBF final resulta:
+Donde:
+• wᵢ = pesos de la capa de salida
+• φ = función de base radial
+• cᵢ = centros de las funciones radiales
+• ||x - cᵢ|| = distancia euclidiana entre entrada y centro
+y(x) = Σ(i=1 hasta N) wᵢ · φ(||x - cᵢ||)
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+TIPOS DE FUNCIONES DE BASE RADIAL
+La función Φ(r) siendo r la distancia euclidena, puede ser de varios tipos dependiendo de los patrones a clasificar. 
+Las elecciones más comunes son las siguientes:
+Función gaussiana Función multicuadratica Función multi-cuadrática
+inversa
+Función Spline poliarmónico Función Spline de placa delgada
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+APRENDIZAJE
+El aprendizaje consiste en la determinación de los centros, desviaciones y 
+pesos de la capa oculta a la capa de salida. Como las capas de la red 
+realizan diferentes tareas, se separarán los parámetros de la capa oculta 
+de la capa de salida para optimizar el proceso. De esta forma, los centros 
+y las desviaciones siguen un proceso guiado por una optimización en el 
+espacio de entrada, mientras que los pesos siguen una optimización 
+sobre la base de las salidas que se desean obtener.
+Los dos métodos de aprendizaje más utilizados son el método híbrido y el 
+método totalmente supervisado.
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+MÉTODO HÍBRIDO
+En la fase no supervisada, los centros y las desviaciones de las funciones de base radial deben ser determinados 
+con el objetivo de agrupar el espacio de entrada en diferentes clases. El representante de cada clase será el centro 
+de la función de base radial y la desviación vendrá dada por la amplitud de cada clase. En la fase supervisada, se 
+determinan de forma supervisada los pesos y umbrales de la capa de salida.
+A la hora de determinar los centros, se utilizará un algoritmo de clasificación no supervisado que permita dividir el 
+espacio de entrada en clases o clusters. El número de clusters será el número de neuronas ocultas en la red de 
+base radial. El algoritmo más utilizado es el algoritmo de K-medias.[1]​ Mientras, a la hora de determinar las 
+desviaciones, se deben calcular las amplitudes de manera que cada neurona oculta se active en la región del 
+espacio de entrada y de manera que el solapamiento de las zonas de activación de una neurona a otra sea lo más 
+ligera posible, para suavizar así la interpolación. Una opción bastante efectiva es determinar la amplitud de la 
+función de base radial como la media geométrica de la distancia del centro a sus dos vecinos más cercanos.
+En la fase supervisada, se calculan los pesos y umbrales de las neuronas de salida de la red. El objetivo es 
+minimizar las diferencias entre las salidas de la red y las salidas deseadas. El proceso de aprendizaje está guiado 
+por la minimización de una función error computada en la salida de la red. Como la salida de la red depende 
+linealmente de los pesos, puede utilizarse un método directo, como es el método de la pseudoinversa, o bien el 
+método de mínimos cuadrados.
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+MÉTODO HÍBRIDO
+Los centros se determinan usando la siguiente fórmula:
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+ALGORITMO DE K-MEDIAS
+Dado el número de clases K
+1) 1-Se inicializan aleatoriamente los centros de los K clusters (Unidad de capa oculta)
+2) 2-Se asignan Ni patrones de entrada a cada clúster i del siguiente modo:
+El patrón X(n) pertenece al clúster i si :
+Con lo cual cada unidad tendrá asociado un determinado número de patrones de entrada, aquellos más 
+cercanos a su centro.
+3) Se calcula la nueva posición de los centros como la media de todos los patrones que pertenecen al clúster:
+4) Se repiten 2 y 3 hasta que las nuevas posiciones de los centros no se modifiquen respecto de la anterior:
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+DETERMINACIÓN DE LAS DESVIACIONES
+Las desviaciones se calculan de manera que cada unidad oculta se activa para una determinada 
+región del espacio entrada y además que esta región de esta unidad no se solape con la región de 
+otra unidad oculta.
+Existen diversas formas de calcular esta desviación, siendo la más común, la media geométrica 
+entre un centro y los centros adyacentes:
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Fase supervisada
+Durante esta fase se determinan pesos y umbrales. Se usan los siguientes métodos:
+Método de la pseudo-inversa Método de los mínimos cuadrados.
+La solución viene dada por la siguiente expresión:
+W = G + S
+Siendo W la matriz de orden 
+(n+1) × r que posee los n pesos y los umbrales en la 
+última fila. La matriz G posee todas las funciones de 
+activación para cada uno de los patrones de entrada, 
+es de orden N×(n+1), siendo gin=ϕi(n) siendo ϕ i la 
+función de activación de la neurona oculta i para el 
+patrón de entrada X(n). S es la matriz de salidas 
+deseadas de la red, de orden N×r
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Comparación: Redes RBF vs MLP
+Diferencias Estructurales
+Característica RBF MLP
+Capas ocultas Típicamente 1 capa Múltiples capas posibles
+Función de activación Local (Gaussiana) Global (sigmoide, ReLU)
+Respuesta Local en el espacio de entrada Global
+Pesos capa oculta No entrenable (centros fijos) Totalmente entrenable
+Pesos capa salida Lineales Pueden ser no lineales
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Diferencias Funcionales
+• ✓Entrenamiento más rápido (proceso en 2 etapas)
+• ✓Aproximación local (mejor para datos 
+espacialmente estructurados)
+• ✓Interpretabilidad superior
+• ✓Convergencia más rápida
+• ✗Requiere más neuronas para problemas complejos
+• ✗Sensible a la dimensionalidad (curse of
+dimensionality)
+• ✗Dificultad para elegir número de centros
+Redes RBF
+• ✓Más compactas (menos neuronas necesarias)
+• ✓Mejor generalización en alta dimensionalidad
+• ✓Arquitectura flexible
+• ✗Entrenamiento más lento (backpropagation)
+• ✗Múltiples mínimos locales
+• ✗Requiere más datos de entrenamiento
+Redes MLP
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+CAPACIDAD DE APROXIMACIÓN
+RBF
+Aproximación local
+• Cada neurona responde fuertemente 
+solo a entradas cercanas a su centro
+• Similar a interpolación por funciones 
+radiales
+• Excelente para problemas con 
+patrones espaciales claros
+MLP
+Aproximación global
+• Cada neurona puede afectar toda la región del 
+espacio de entrada
+• Construye fronteras de decisión mediante 
+hiperplanos
+• Mejor para relaciones abstractas y complejas
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+CUÁNDO USAR CADA UNA
+RBF MLP
+• Los datos tienen estructura espacial clara
+• Se necesita entrenamiento rápido
+• Se requiere interpretabilidad
+• El problema es de baja a media 
+dimensionalidad
+• Se tiene conocimiento previo sobre los 
+centros
+• Los datos son de alta dimensionalidad
+• Se requiere máxima compactación de la red
+• Las relaciones son altamente no lineales y 
+abstractas
+• Se dispone de grandes cantidades de datos
+• Se necesita aprendizaje jerárquico de 
+características
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+ETAPAS DE ENTRENAMIENTO DE REDES RBF
+El entrenamiento de redes RBF se realiza típicamente en dos etapas independientes:
+ETAPA N° 1
+ ETAPA N° 2
+Determinación de Centros y Anchos
+Objetivo: Definir los parámetros de las funciones de base radial
+Métodos principales:
+a) Selección Aleatoria
+Seleccionar aleatoriamente m muestras del conjunto de 
+entrenamiento como centros
+b) Clustering K-Means
+Agrupar los datos en m clusters
+Los centroides se convierten en los centros
+c) Clustering Competitivo
+Entrenar mediante aprendizaje no supervisado
+Cálculo de Pesos de Salida
+Objetivo: Determinar los pesos óptimos de 
+la capa de salida
+Método: 
+Solución de mínimos cuadrados (solución lineal 
+directa)
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Ejemplo
+Problema de 
+Clasificación XOR
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Problema de Clasificación XOR
+Problema: Clasificar puntos según función XOR
+Conjunto de datos:
+Entrada (x₁, x₂)  →  Salida (y)
+(0, 0)            →  0
+(0, 1)            →  1
+(1, 0)            →  1
+(1, 1)           → 0
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+PASO 1: Definir la Arquitectura
+Configuración:
+Neuronas de entrada : 2
+Neuronas ocultas (centros RBF) : 4
+Neuronas de salida : 1
+Función de base : Gaussiana
+1
+Definir la 
+Arquitectura
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+PASO 2: Seleccionar Centros (K-Means)
+2
+Seleccionar Centros 
+(K-Means)
+Iteración inicial (centros aleatorios):
+c₁ = (0.1, 0.2)
+c₂ = (0.8, 0.1)
+c₃ = (0.2, 0.9)
+c₄ = (0.9, 0.8)
+Después de convergencia:
+c₁ = (0.0, 0.0)  [cerca del primer patrón]
+c₂ = (0.0, 1.0)  [cerca del segundo patrón]
+c₃ = (1.0, 0.0)  [cerca del tercer patrón]
+c₄ = (1.0, 1.0)  [cerca del cuarto patrón]
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+PASO 3: Calcular Anchos (σ)
+3
+Calcular Anchos (σ)
+Método heurístico:
+σ = d_max / √(2m)
+Donde:
+d_max = distancia máxima entre centros = √2 ≈ 1.414
+m = número de centros = 4
+σ = 1.414 / √(2×4) = 1.414 / 2.828 ≈ 0.5
+Usaremos σ = 0.5 para todos los centros.
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+PASO 4: Calcular Salidas de Capa Oculta
+Para cada patrón de entrada, calculamos la activación de cada 
+neurona RBF:
+Para entrada x = (0, 0):
+4
+Calcular Salidas de 
+Capa Oculta
+φ₁ = exp(-||x - c₁||² /(2σ²))
+= exp(-(0²+0²)/(2×0.5²))
+= exp(0) = 1.0
+φ₂ = exp(-||(0,0) - (0,1)||² /(2×0.5²))
+= exp(-1/(0.5))
+= exp(-2) ≈ 0.135
+φ₃ = exp(-||(0,0) - (1,0)||² /(2×0.5²))
+= exp(-2) ≈ 0.135
+φ₄  = exp(-||(0,0) - (1,1)||² /(2×0.5²))
+= exp(-2/(0.5))
+= exp(-4) ≈ 0.018
+φ₁       φ₂       φ₃        φ₄
+x₁:  [1.000, 0.135, 0.135, 0.018]  → y₁ = 0
+x₂:  [0.135, 1.000, 0.018, 0.135]  → y₂ = 1
+x₃:  [0.135, 0.018, 1.000, 0.135]  → y₃ = 1
+x₄:  [0.018, 0.135, 0.135, 1.000]  → y₄ = 0
+Matriz Φ completa (4 patrones × 4 neuronas):
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+PASO 5: Resolver para Pesos (Mínimos Cuadrados)
+5
+Resolver para 
+Pesos (Mínimos 
+Cuadrados)
+1 .Sistema a resolver:
+Φ · w = y
+Donde:
+Φ = matriz de activaciones (4×4)
+w = vector de pesos (4×1)
+y  = vector de salidas deseadas [0, 1, 1, 0]ᵀ
+2. Solución mediante pseudoinversa:
+w = (ΦᵀΦ)⁻¹Φᵀy
+3. Cálculo: Φ = [[1.000, 0.135, 0.135, 0.018],
+[0.135, 1.000, 0.018, 0.135],
+[0.135, 0.018, 1.000, 0.135],
+[0.018, 0.135, 0.135, 1.000]]
+y = [0, 1, 1, 0]
+# Resultado (pesos aproximados):
+w₁ ≈ -0.73
+w₂ ≈ +0.87
+w₃ ≈ +0.87
+w₄ ≈ -0.73
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+PASO 6: Validar la Red
+Predicción para x = (0, 1):
+6
+Validar la Red
+Calcular activaciones:
+φ₁ = exp(-||(0,1) - (0,0)||² /(0.5)) = 0.135
+φ₂ = exp(-||(0,1) - (0,1)||² /(0.5)) = 1.000
+φ₃ = exp(-||(0,1) - (1,0)||² /(0.5)) = 0.018
+φ₄ = exp(-||(0,1) - (1,1)||² /(0.5)) = 0.135
+Salida:
+y = w₁φ₁ + w₂φ₂ + w₃φ₃ + w₄φ₄
+= (-0.73)(0.135) + (0.87)(1.000) + (0.87)(0.018) + (-0.73)(0.135)
+= -0.099 + 0.870 + 0.016 - 0.099
+≈ 0.688
+Aplicar umbral (0.5):
+y > 0.5 → Clasificación: 1 ✓
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Solución en Código Python
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.cluster import KMeans
+# Paso 1  - Datos de entrada XOR
+X = np.array([
+[0, 0],
+[0, 1],
+[1, 0],
+[1, 1]
+])
+y = np.array([0, 1, 1, 0])  # salida deseada
+# Paso 2 - Función de base radial (gaussiana)
+def gaussian_rbf(x, c, sigma):
+return np.exp(-np.linalg.norm(x - c)**2 / (2 * sigma**2))
+# Paso 3 - Construir matriz RBF (Φ)
+def compute_design_matrix(X, centers, sigma):
+N = X.shape[0]
+M = centers.shape[0]
+Phi = np.zeros((N, M))
+for i in range(N):
+for j in range(M):
+Phi[i, j] = gaussian_rbf(X[i], centers[j], sigma)
+return Phi
+# Paso 4 - Seleccionar centros con K-Means
+n_centers = 2  # número de neuronas en capa oculta
+kmeans = KMeans(n_clusters=n_centers, 
+random_state=0).fit(X)
+centers = kmeans.cluster_centers_
+# Determinar sigma (ancho de las gaussianas)
+d_max = np.max([np.linalg.norm(c1 - c2) for c1 in centers 
+for c2 in centers])
+sigma = d_max / np.sqrt(2 * n_centers)
+# Paso 5 - Calcular Φ y entrenar pesos
+Phi = compute_design_matrix(X, centers, sigma)
+# Pesos de salida: w = (Φ⁺ * y)
+w = np.linalg.pinv(Phi).dot(y)
+# Paso 6 - Probar la red
+def rbf_predict(X, centers, sigma, w):
+Phi = compute_design_matrix(X, centers, sigma)
+y_pred = Phi.dot(w)
+return (y_pred > 0.5).astype(int)  # clasificación binaria
+y_pred = rbf_predict(X, centers, sigma, w)
+# Paso 7 - Mostrar resultados
+print("Centros RBF:\n", centers)
+print("Pesos de salida:\n", w)
+print("\nPredicciones:")
+for i in range(len(X)):
+print(f"Entrada {X[i]} → Salida esperada: {y[i]} → 
+Predicha: {y_pred[i]}")
+# Paso 8 - Visualización
+xx, yy = np.meshgrid(np.linspace(-0.5, 1.5, 100), 
+np.linspace(-0.5, 1.5, 100))
+Z = rbf_predict(np.c_[xx.ravel(), yy.ravel()], centers, sigma, 
+w)
+Z = Z.reshape(xx.shape)
+plt.figure(figsize=(6,6))
+plt.contourf(xx, yy, Z, cmap='coolwarm', alpha=0.6)
+plt.scatter(X[:,0], X[:,1], c=y, s=100, edgecolors='k')
+plt.title("Clasificación XOR con Red RBF")
+plt.xlabel("x₁")
+plt.ylabel("x₂")
+plt.show()
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Ejemplo
+Problema de 
+Regresión
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Ejemplo: Problema de Regresión
+Problema: Aproximar f(x) = sin(x) en [0, 2π]
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+PASO 1: Generar Datos de Entrenamiento
+1
+Generar Datos de 
+Entrenamiento
+x = [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0]
+y = [0.00, 0.48, 0.84, 1.00, 0.91, 0.60, 0.14, -0.35, -0.76, -0.98, -0.96, -0.71, -0.28]
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+PASO 2: Definir Arquitectura
+2
+Definir 
+Arquitectura
+Neuronas de entrada : 1
+Neuronas RBF : 5
+Neuronas de salida : 1
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+PASO 3: Colocar Centros Uniformemente
+3
+Colocar Centros 
+Uniformemente
+c₁ = 0.0
+c₂ = 1.5
+c₃ = 3.0
+c₄ = 4.5
+c₅ = 6.0
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+PASO 4: Calcular σ
+4
+Calcular σ
+Distancia entre centros consecutivos: d = 1.5
+σ = d = 1.5 (para solapamiento adecuado)
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+PASO 5: Calcular Matriz de Activaciones
+5
+Calcular Matriz de 
+Activaciones
+Para x = 1.0:
+φ₁(1.0) = exp(-(1.0-0.0)² /(2×1.5²)) = exp(-0.222) ≈ 0.801
+φ₂(1.0) = exp(-(1.0-1.5)² /(2×1.5²)) = exp(-0.056) ≈ 0.946
+φ₃(1.0) = exp(-(1.0-3.0)² /(2×1.5²)) = exp(-0.889) ≈ 0.411
+φ₄(1.0) = exp(-(1.0-4.5)² /(2×1.5²)) = exp(-2.722) ≈ 0.066
+φ₅(1.0) = exp(-(1.0-6.0)² /(2×1.5²)) = exp(-5.556) ≈ 0.004
+Repetir para todos los puntos de entrenamiento.
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+PASO 6: Resolver Sistema Lineal
+6
+Resolver Sistema 
+Lineal
+Φ · w = y
+w = (ΦᵀΦ)⁻¹Φᵀy
+Pesos resultantes (ejemplo):
+w₁ = 0.15
+w₂ = 0.95
+w₃ = 0.05
+w₄ = -0.85
+w₅ = -0.30
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+PASO 7: Predicción
+7
+Predicción
+Para x = 2.0 (nuevo punto):
+φ₁ = exp(-(2.0-0.0)² /(2×1.5²)) ≈ 0.513
+φ₂ = exp(-(2.0-1.5)² /(2×1.5²)) ≈ 0.945
+φ₃ = exp(-(2.0-3.0)² /(2×1.5²)) ≈ 0.800
+φ₄ = exp(-(2.0-4.5)² /(2×1.5²)) ≈ 0.222
+φ₅ = exp(-(2.0-6.0)² /(2×1.5²)) ≈ 0.011
+y_pred = (0.15)(0.513) + (0.95)(0.945) + (0.05)(0.800) + (-0.85)(0.222) + (-0.30)(0.011)
+≈ 0.077 + 0.898 + 0.040 - 0.189 - 0.003
+≈ 0.823
+Valor real: sin(2.0) ≈ 0.909
+Error: |0.909 - 0.823| ≈ 0.086
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+ALGORITMO DE ENTRENAMIENTO
+ALGORITMO: Entrenamiento RBF
+ENTRADA:
+- X: matriz de datos de entrenamiento (n × d)
+- y: vector de salidas deseadas (n × 1)
+- m: número de centros RBF
+SALIDA:
+- C: centros de las funciones RBF (m × d)
+- σ: anchos de las funciones (m × 1)
+- w: pesos de la capa de salida (m × 1)
+PASO 1: Determinar centros
+1. Aplicar K-Means a X con k=m clusters
+2. C = centroides de los clusters
+PASO 2: Calcular anchos
+Para cada centro cᵢ:
+Encontrar el centro más cercano cⱼ
+σᵢ = ||cᵢ - cⱼ|| / √2
+O usar σ fijo: σ = d_max / √(2m)
+PASO 3: Calcular matriz de activaciones Φ
+Para i = 1 hasta n:
+Para j = 1 hasta m:
+Φᵢⱼ = exp(-||xᵢ - cⱼ||² /(2σⱼ²))
+PASO 4: Resolver para pesos
+w = (ΦᵀΦ)⁻¹Φᵀy
+O si hay problemas numéricos:
+w = (ΦᵀΦ + λI)⁻¹Φᵀy  (regularización)
+RETORNAR: C, σ, w
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+UNIVERSIDAD NACIONAL DEL ALTIPLANO
+FACULTAD DE INGENIERÍA ESTADÍSTICA E INFORMÁTICA
+PROGRAMA DE ESTUDIOS DE INGENIERÍA ESTADÍSTICA E INFORMÁTICA
+GRACIAS
+100%
+ZeT

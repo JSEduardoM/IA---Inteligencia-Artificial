@@ -1,0 +1,786 @@
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+UNIVERSIDAD 
+NACIONAL DEL 
+ALTIPLANO
+FACULTAD DE INGENIERIA 
+ESTADÍSTICA E INFORMÁTICA
+CURSO
+SISTEMAS NEBULOSOS 
+(FUZZY)
+Docente
+M.Sc. Amilkar SUCASACA PACORI
+INTELIGENCIA ARTIFICIAL
+PUNO - PERÚ
+2025
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+SISTEMAS NEBULOSOS –DIFUSOS (FUZZY)
+Los Sistemas Difusos o Fuzzy son una metodología de 
+razonamiento que imita la forma en que los humanos tomamos 
+decisiones en situaciones de incertidumbre. A diferencia de la 
+lógica clásica (verdadero/falso), la lógica difusa permite valores 
+intermedios.
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+LÓGICA DIFUSA
+La lógica difusa (también llamada lógica borrosa (en inglés: fuzzy logic) 
+es una lógica paraconsistente multivaluada en la cual los valores de 
+verdad de las variables pueden ser cualquier número real 
+comprendido entre 0 y 1. Fue formulada por el matemático e 
+ingeniero Lotfi A. Zadeh.
+Este tipo de lógica se ha empleado para estudiar la verdad parcial, es 
+decir, aquella en la que los valores de verdad pueden variar entre 
+"completamente verdadero" o "completamente falso". La lógica 
+difusa tiene como base los denominados conjuntos difusos y posee un 
+sistema de inferencia basado en reglas de producción "SI antecedente 
+ENTONCES consecuente", donde los valores lingüísticos del 
+antecedente y el consecuente están definidos por conjuntos difusos.
+Ejemplo cotidiano:
+• Lógica clásica: "Hace calor" (SÍ o NO)
+• Lógica difusa: "Hace calor" (puede ser 0.7 de verdad, es decir, "hace bastante calor")
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Funcionamiento
+La lógica difusa (fuzzy logic, en inglés) permite tomar decisiones más o menos intensas en función de grados
+intermedios de cumplimiento de una premisa; se adapta mejor al mundo real en el que vivimos, e incluso
+puede comprender y funcionar con nuestras expresiones, del tipo «hace mucho calor», «no es muy alto», «el
+ritmo del corazón está un poco acelerado», etc.
+Toma dos valores aleatorios, pero contextualizados y referidos entre sí. Por ejemplo, una persona que mida
+dos metros es claramente una persona alta, si previamente se ha tomado el valor de persona baja y se ha
+establecido en un metro. Ambos valores están contextualizados a personas y referidos a una medida métrica
+lineal.
+La clave de esta adaptación al lenguaje se basa en comprender los cuantificadores de cualidad para
+nuestras inferencias (en los ejemplos de arriba, «mucho», «muy» y «un poco»).
+En la teoría de conjuntos difusos se definen también las operaciones de:
+• unión,
+• intersección,
+• diferencia,
+• negación o
+• complemento,
+• y otras operaciones sobre conjuntos, en los que se basa esta lógica.
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Funcionamiento
+Para cada conjunto difuso, existe asociada una función de pertenencia para sus elementos, que 
+indica en qué medida el elemento forma parte de ese conjunto difuso. Las formas de las funciones 
+de pertenencia más típicas son trapezoidal, lineal y curva.
+Se basa en reglas heurísticas de la forma SI (antecedente) ENTONCES (consecuente), donde el 
+antecedente y el consecuente son también conjuntos difusos, ya sea puros o resultado de operar con 
+ellos. Sirvan como ejemplos de regla heurística para esta lógica (nótese la importancia de las 
+palabras «muchísimo», «drásticamente», «un poco» y «levemente» para la lógica difusa):
+SI hace muchísimo frío. ENTONCES descendió drásticamente la temperatura.
+SI voy a llegar un poco tarde. ENTONCES aumento levemente la velocidad.
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Funcionamiento
+Los métodos de inferencia para esta base de reglas deben ser sencillos, 
+versátiles y eficientes. Los resultados de dichos métodos son un área 
+final, fruto de un conjunto de áreas solapadas entre sí (cada área es 
+resultado de una regla de inferencia). Para escoger una salida concreta a 
+partir de tanta premisa difusa, el método más usado es el del centroide, 
+en el que la salida final será el centro de gravedad del área total 
+resultante.
+Las reglas de las que dispone el motor de inferencia de un sistema 
+difuso pueden ser formuladas por expertos o bien aprendidas por el 
+propio sistema, haciendo uso en este caso de redes neuronales para 
+fortalecer las futuras tomas de decisiones.
+Los datos de entrada suelen ser recogidos por sensores que miden las 
+variables de entrada de un sistema. El motor de inferencias se basa en 
+chips difusos, que están aumentando exponencialmente su capacidad 
+de procesamiento de reglas año a año.
+Un esquema de funcionamiento típico para un sistema difuso podría ser 
+de la siguiente manera:
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Funcionamiento
+En la figura, el sistema de control hace los cálculos con base en sus 
+reglas heurísticas, comentadas anteriormente. La salida final 
+actuaría sobre el entorno físico, y los valores sobre el entorno 
+físico de las nuevas entradas (modificado por la salida del sistema 
+de control) serían tomadas por sensores del sistema.
+Por ejemplo
+Imaginando que nuestro sistema difuso fuese el climatizador de 
+un coche que se autorregula según las necesidades: Los chips 
+difusos del climatizador recogen los datos de entrada, que en este 
+caso bien podrían ser la temperatura y humedad simplemente. 
+Estos datos se someten a las reglas del motor de inferencia (como 
+se ha comentado antes, de la forma SI... ENTONCES... ), resultando 
+un área de resultados. De esa área se escogerá el centro de 
+gravedad, proporcionándola como salida. Dependiendo del 
+resultado, el climatizador podría aumentar la temperatura o 
+disminuirla dependiendo del grado de la salida.
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Conjuntos Difusos (Fuzzy Sets)
+Concepto Fundamental
+Un conjunto difuso permite que un elemento pertenezca parcialmente a un conjunto, con un 
+grado de pertenencia entre 0 y 1.
+Definición matemática:
+Un conjunto difuso A se define por una función de pertenencia: μA(x): X → [0,1]
+μA(x) = 1: x pertenece completamente a A
+μA(x) = 0: x no pertenece a A
+0 < μ_A(x) < 1: x pertenece parcialmente a A
+Formas comunes de funciones de pertenencia
+• Triangular: definida por tres puntos (a,b,c).
+• Trapezoidal: definida por cuatro puntos (a,b,c,d)
+• Gaussiana: para curvas suaves.
+• Sigmoide: para transiciones suaves unilaterales.
+Ejemplo triangular:
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Ejemplo
+Definamos conjuntos difusos para 
+clasificar temperaturas:
+Universo de discurso: Temperatura en 
+°C [0, 50]
+Conjuntos difusos:
+1. FRÍO: Temperaturas bajas
+2. TEMPLADO: Temperaturas medias
+3. CALIENTE: Temperaturas altas
+Temperatura Funciones de pertenencia:
+FRÍO:
+- μ_FRÍO(x) = 1, si x ≤ 10
+- μ_FRÍO(x) = (20-x)/10, si 10 < x < 20
+- μ_FRÍO(x) = 0, si x ≥ 20
+TEMPLADO:
+- μ_TEMPLADO(x) = 0, si x ≤ 10
+- μ_TEMPLADO(x) = (x-10)/10, si 10 < x < 20
+- μ_TEMPLADO(x) = 1, si 20 ≤ x ≤ 30
+- μ_TEMPLADO(x) = (40-x)/10, si 30 < x < 40
+- μ_TEMPLADO(x) = 0, si x ≥ 40
+CALIENTE:
+- μ_CALIENTE(x) = 0, si x ≤ 30
+- μ_CALIENTE(x) = (x-30)/10, si 30 < x < 40
+- μ_CALIENTE(x) = 1, si x ≥ 40
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Ejemplo
+Ejemplo numérico: Si la temperatura es 25°C
+•μ_FRÍO(25) = 0 (no es frío)
+•μ_TEMPLADO(25) = 1 (es completamente templado)
+•μ_CALIENTE(25) = 0 (no es caliente)
+Otro ejemplo: Si la temperatura es 35°C
+•μ_FRÍO(35) = 0
+•μ_TEMPLADO(35) = (40-35)/10 = 0.5 (es 50% templado)
+•μ_CALIENTE(35) = (35-30)/10 = 0.5 (es 50% caliente)
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Etapas
+Convertir la salida fuzzy en un valor 
+crisp para actuar o presentar.
+transformar entradas 
+crisps (valores numéricos) 
+en grados de pertenencia 
+a conjuntos fuzzy.
+Aplicar reglas fuzzy (IF–THEN) 
+para combinar entradas y 
+generar salidas fuzzy.
+Un sistema fuzzy típico tiene tres etapas:
+Fuzzificación Inferencia fuzzy
+Defuzzificación
+SISTEMA 
+FUZZY
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Fuzzificación (Fuzzification)
+La fuzzificación es el proceso de convertir 
+valores numéricos precisos (crisp) en 
+conjuntos difusos.
+Proceso de Fuzzificación
+Pasos:
+1.Tomar el valor de entrada preciso
+2.Evaluar las funciones de pertenencia
+3.Obtener los grados de pertenencia a 
+cada conjunto difuso
+Ejemplo Completo: Sistema de Control de Aire 
+Acondicionado
+Variables de entrada:
+Temperatura: [0, 50]°C
+Humedad: [0, 100]%
+Variable de salida:
+Velocidad del ventilador: [0, 100]%
+Paso 1: Definir conjuntos difusos
+Para Temperatura:
+FRÍO: [0-20]°C
+TEMPLADO: [15-35]°C
+CALIENTE: [30-50]°C
+Para Humedad:
+BAJA: [0-40]%
+MEDIA: [30-70]%
+ALTA: [60-100]%
+Para Velocidad:
+LENTA: [0-40]%
+MEDIA: [30-70]%
+RÁPIDA: [60-100]%
+Paso 2: Fuzzificación con valores concretos
+Entrada: Temperatura = 32°C, Humedad = 65%
+Fuzzificación de Temperatura (32°C):
+μ_FRÍO(32) = 0
+μ_TEMPLADO(32) = (35-32)/(35-30) = 3/5 = 0.6
+μ_CALIENTE(32) = (32-30)/(40-30) = 2/10 = 0.2
+Fuzzificación de Humedad (65%):
+μ_BAJA(65) = 0
+μ_MEDIA(65) = (70-65)/(70-60) = 5/10 = 0.5
+μ_ALTA(65) = (65-60)/(70-60) = 5/10 = 0.5
+Resultado de la fuzzificación:
+•Temperatura: 60% TEMPLADO, 20% CALIENTE
+•Humedad: 50% MEDIA, 50% ALTA
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Inferencia Difusa (Fuzzy Inference)
+La inferencia difusa es el proceso de aplicar reglas lógicas para obtener conclusiones a 
+partir de las entradas fuzzificadas.
+Reglas de Inferencia (IF - THEN)
+Las reglas tienen la forma:
+SI [condiciones] ENTONCES [consecuencia]
+Operadores Difusos
+Operador AND (Mínimo):
+μ_A AND B(x) = min(μ_A(x), μ_B(x))
+Operador OR (Máximo):
+μ_A OR B(x) = max(μ_A(x), μ_B(x))
+Operador NOT:
+μ_NOT A(x) = 1 - μ_A(x)
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Ejemplo de Inferencia
+Continuando con el ejemplo del aire acondicionado:
+REGLA 1: SI Temperatura es CALIENTE Y Humedad es ALTA 
+ENTONCES Velocidad es RÁPIDA
+REGLA 2: SI Temperatura es CALIENTE Y Humedad es MEDIA 
+ENTONCES Velocidad es MEDIA
+REGLA 3: SI Temperatura es TEMPLADO Y Humedad es ALTA 
+ENTONCES Velocidad es MEDIA
+REGLA 4: SI Temperatura es TEMPLADO Y Humedad es MEDIA 
+ENTONCES Velocidad es LENTA
+REGLA 5: SI Temperatura es FRÍO 
+ENTONCES Velocidad es LENTA
+Definir reglas
+Paso 1
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Ejemplo de Inferencia
+Recordatorio de valores fuzzificados:
+• Temperatura: TEMPLADO(0.6), CALIENTE(0.2)
+• Humedad: MEDIA(0.5), ALTA(0.5)
+Evaluación:
+REGLA 1: Temp es CALIENTE(0.2) AND Humedad es ALTA(0.5)
+Activación = min(0.2, 0.5) = 0.2
+Consecuencia: Velocidad RÁPIDA con grado 0.2
+REGLA 2: Temp es CALIENTE(0.2) AND Humedad es MEDIA(0.5)
+Activación = min(0.2, 0.5) = 0.2
+Consecuencia: Velocidad MEDIA con grado 0.2
+REGLA 3: Temp es TEMPLADO(0.6) AND Humedad es ALTA(0.5)
+Activación = min(0.6, 0.5) = 0.5
+Consecuencia: Velocidad MEDIA con grado 0.5
+REGLA 4: Temp es TEMPLADO(0.6) AND Humedad es MEDIA(0.5)
+Activación = min(0.6, 0.5) = 0.5
+Consecuencia: Velocidad LENTA con grado 0.5
+REGLA 5: No se activa (Temp FRÍO = 0)
+Evaluar reglas con 
+nuestros valores
+Paso 2
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Ejemplo de Inferencia
+Combinamos las consecuencias de todas las reglas:
+Velocidad LENTA   : max(0.5) = 0.5
+Velocidad MEDIA  : max(0.2, 0.5) = 0.5
+Velocidad RÁPIDA : max(0.2) = 0.2Agregación de 
+resultados
+Paso 3
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Defuzzificación (Defuzzification)
+El último paso es convertir el conjunto difuso de salida en un 
+valor numérico preciso.
+Método del Centro de Gravedad (Centroide)
+Es el método más común:
+Salida = Σ(μᵢ × xᵢ) / Σ(μᵢ)
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Ejemplo de Defuzzificación
+Usando nuestros resultados agregados:
+Definamos los centroides de cada conjunto:
+LENTA: centroide = 20%
+MEDIA: centroide = 50%
+RÁPIDA: centroide = 80%
+Cálculo:
+Velocidad = (0.5×20 + 0.5×50 + 0.2×80) / (0.5 + 0.5 + 0.2)
+Velocidad = (10 + 25 + 16) / 1.2
+Velocidad = 51 / 1.2
+Velocidad = 42.5%
+Resultado final
+El ventilador debe funcionar al 42.5% de su velocidad máxima.
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Ejemplo
+Control de Propina
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Ejemplo: Control de Propina
+Problema
+Queremos un sistema que calcule automáticamente 
+la propina en un restaurante basándose en:
+• Calidad del servicio [0-10]
+• Calidad de la comida [0-10]
+• Propina sugerida [0-25]%
+Solución: Queremos crear un sistema automatizado que sugiera cuánta propina dejar en un restaurante. Este sistema 
+debe considerar dos factores principales: qué tan bueno fue el servicio y qué tan buena estuvo la comida. A partir de 
+estas dos evaluaciones, el sistema calculará un porcentaje de propina apropiado.
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Paso 1: Definir conjuntos difusos
+Servicio:
+MALO : [0-5]
+REGULAR : [3-8]
+BUENO : [6-10]
+Comida:
+MALA : [0-5]
+REGULAR : [3-8]
+BUENA : [6-10]
+Propina:
+BAJA : [0-10]%
+MEDIA : [8-17]%
+ALTA : [15-25]%
+1
+Definir 
+conjuntos 
+difusos
+Paso
+Solución
+Primera variable - Servicio:
+Es una calificación de 0 a 10 que evalúa la atención del personal. Un cero 
+significa pésimo servicio y un diez significa servicio excelente.
+Segunda variable - Comida:
+También es una calificación de 0 a 10 que evalúa la calidad de los alimentos. 
+Cero es comida horrible y diez es comida extraordinaria.
+Tercera variable - Propina:
+Es el resultado que queremos calcular, expresado como un porcentaje entre 
+0% y 25%.
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Paso 1: Definir conjuntos difusos
+Definiendo los Conjuntos Difusos
+Ahora viene la parte interesante de los sistemas difusos. En lugar de decir "el servicio es bueno o malo", vamos a crear categorías que 
+pueden sobreponerse. Esto refleja mejor cómo pensamos los humanos: no todo es blanco o negro.
+Para el Servicio
+Dividimos la calificación del servicio en tres categorías:
+MALO: Abarca desde 0 hasta 5 puntos. Un servicio con calificación de 3 o menos es completamente malo (pertenencia = 1). Entre 
+3 y 5 hay una transición gradual donde el servicio deja de ser malo.
+REGULAR: Va desde 3 hasta 8 puntos. Observa cómo se solapa con MALO y con BUENO. Un servicio de 5 o 6 puntos es 
+completamente regular (pertenencia = 1). Entre 3 y 5 está en transición desde malo hacia regular, y entre 6 y 8 está en transición 
+de regular hacia bueno.
+BUENO: Abarca desde 6 hasta 10 puntos. Un servicio de 8 en adelante es completamente bueno (pertenencia = 1). Entre 6 y 8 
+hay una transición gradual donde el servicio pasa de regular a bueno.
+Para la Comida
+Usamos exactamente la misma estructura:
+MALA : De 0 a 5 puntos 
+REGULAR : De 3 a 8 puntos
+BUENA : De 6 a 10 puntos
+Para la Propina (nuestra salida)
+También creamos tres categorías:
+BAJA : De 0% a 10% 
+MEDIA : De 8% a 17% 
+ALTA : De 15% a 25%
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Paso 2: Fuzzificación
+2
+FuzzificaciónPaso
+Entrada: 
+Servicio = 7, Comida = 8
+Fuzzificación de Servicio (7):
+μ_MALO(7) = 0
+μ_REGULAR(7) = (8-7)/(8-6) = 0.5
+μ_BUENO(7) = (7-6)/(8-6) = 0.5
+Fuzzificación de Comida (8):
+μ_MALA(8) = 0
+μ_REGULAR(8) = (8-8)/(8-6) = 0
+μ_BUENA(8) = (8-6)/(8-6) = 1
+Solución:
+Ahora vamos con un ejemplo concreto. Supongamos que un cliente calificó su experiencia así:
+• Servicio: 7 puntos
+• Comida: 8 puntos
+El proceso de fuzzificación consiste en preguntarnos: ¿qué tan "MALO", "REGULAR" y "BUENO" es un servicio de 7 puntos?
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Paso 2: Fuzzificación
+Calculando para el Servicio con valor 7
+¿Es MALO un servicio de 7? No, porque MALO solo llega hasta 5. Por lo tanto, la pertenencia a MALO 
+es cero. Un 7 no tiene nada de malo.
+¿Es REGULAR un servicio de 7? Aquí hay que calcular. El conjunto REGULAR va de 3 a 8, con su 
+máximo entre 3 y 6. Como 7 está entre 6 y 8, está en la zona descendente, saliendo de REGULAR.
+Calculamos: El conjunto REGULAR alcanza su máximo en 6 y termina en 8. Un valor de 7 está a una 
+distancia de 1 desde su máximo (7-6=1) y la zona de transición mide 2 (8-6=2). 
+Por lo tanto, su pertenencia a REGULAR es (8-7)/(8-6) = 1/2 = 0.5
+Esto significa que un servicio de 7 es "50% regular".
+¿Es BUENO un servicio de 7? El conjunto BUENO comienza en 6 y alcanza su máximo en 8. Un valor de 
+7 está ascendiendo en esta zona. Está a una distancia de 1 desde donde comienza BUENO (7-6=1) y la 
+zona de transición mide 2 (8-6=2). Por lo tanto, su pertenencia a BUENO es (7-6)/(8-6) = 1/2 = 0.5
+Esto significa que un servicio de 7 es "50% bueno".
+Resultado para Servicio = 7:
+• 0% MALO
+• 50% REGULAR
+• 50% BUENO
+Servicio:
+MALO : [0-5]
+REGULAR : [3-8]
+BUENO : [6-10]
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Calculando para la Comida con valor 8
+¿Es MALA una comida de 8? No, MALA solo llega hasta 5. La pertenencia a 
+MALA es cero.
+¿Es REGULAR una comida de 8? El conjunto REGULAR termina exactamente 
+en 8. Como 8 es el límite superior, la pertenencia es (8-8)/(8-6) = 0/2 = 0
+Una comida de 8 ya no es nada regular, ya salió completamente de esa 
+categoría.
+¿Es BUENA una comida de 8? El conjunto BUENA comienza en 6 y alcanza su 
+máximo en 8. Como nuestro valor es exactamente 8, ya alcanzó el máximo. La 
+pertenencia es (8-6)/(8-6) = 2/2 = 1
+Una comida de 8 es completamente BUENA.
+Resultado para Comida = 8:
+• 0% MALA
+• 0% REGULAR
+• 100% BUENA
+Comida:
+MALA : [0-5]
+REGULAR : [3-8]
+BUENA : [6-10]
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Paso 3: Reglas de inferencia
+3
+Reglas de 
+inferencia
+Paso
+R1: SI Servicio es MALO O Comida es MALA → Propina BAJA
+R2: SI Servicio es REGULAR → Propina MEDIA
+R3: SI Servicio es BUENO Y Comida es BUENA → Propina ALTA
+R4: SI Servicio es BUENO Y Comida es REGULAR → Propina MEDIA
+Solución
+Aplicamos el conocimiento experto en forma de reglas. Estas reglas representan cómo un humano 
+razonaría:
+Regla 1:
+SI el servicio es MALO O la comida es MALA ENTONCES la propina debe ser BAJA
+Esta regla dice: "Si cualquiera de las dos cosas está mal, la propina debe ser baja". El operador OR 
+significa que basta con que una condición se cumpla.
+Regla 2:
+SI el servicio es REGULAR ENTONCES la propina debe ser MEDIA
+Esta es una regla simple: servicio regular merece propina media.
+Regla 3:
+SI el servicio es BUENO Y la comida es BUENA ENTONCES la propina debe ser ALTA
+Esta regla dice: "Cuando tanto el servicio como la comida son buenos, la propina debe ser alta". El 
+operador AND significa que ambas condiciones deben cumplirse.
+Regla 4:
+SI el servicio es BUENO Y la comida es REGULAR ENTONCES la propina debe ser MEDIA
+Esta regla maneja el caso mixto: servicio bueno pero comida apenas regular resulta en propina 
+media.
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Paso 4: Evaluación
+R1: max(0, 0) = 0 → No se activa
+R2: 0.5 → Propina MEDIA con grado 0.5
+R3: min(0.5, 1) = 0.5 → Propina ALTA con grado 0.5
+R4: min(0.5, 0) = 0 → No se activa
+4
+EvaluaciónPaso
+Ahora evaluamos cada regla con nuestros valores fuzzificados:
+Evaluación de la Regla 1
+Condición: Servicio es MALO (0) O Comida es MALA (0)
+El operador OR toma el máximo de ambos valores: max(0, 0) = 0
+Esta regla NO se activa porque ninguna de las dos condiciones se cumple. Por tanto, no contribuye nada a la 
+propina BAJA.
+Evaluación de la Regla 2
+Condición: Servicio es REGULAR (0.5)
+Esta regla se activa con un grado de 0.5 (el 50% que calculamos antes).
+Consecuencia: La propina MEDIA se activa con grado 0.5
+Esto significa: "Con una certeza del 50%, la propina debería ser MEDIA"
+Evaluación de la Regla 3
+Condición: Servicio es BUENO (0.5) Y Comida es BUENA (1)
+El operador AND toma el mínimo de ambos valores: min(0.5, 1) = 0.5
+Ambas condiciones se cumplen, pero la más débil es "Servicio es BUENO" con 0.5, por eso la regla se activa 
+con grado 0.5.
+Consecuencia: La propina ALTA se activa con grado 0.5
+Esto significa: "Con una certeza del 50%, la propina debería ser ALTA"
+Evaluación de la Regla 4
+Condición: Servicio es BUENO (0.5) Y Comida es REGULAR (0)
+El operador AND toma el mínimo: min(0.5, 0) = 0
+Esta regla NO se activa porque la comida no fue REGULAR en absoluto (fue completamente BUENA).
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Paso 5: Agregación
+Propina BAJA: 0
+Propina MEDIA: 0.5
+Propina ALTA: 0.5
+5
+AgregaciónPaso
+Solución:
+Ahora tenemos que combinar las conclusiones de todas las reglas que se activaron:
+Para Propina BAJA:
+Solo la Regla 1 podía activarla, pero dio 0. Por tanto: grado = 0
+Para Propina MEDIA:
+Tanto la Regla 2 como la Regla 4 podían activarla. La Regla 2 dio 0.5 y la Regla 4 
+dio 0. Tomamos el máximo: max(0.5, 0) = 0.5
+Para Propina ALTA:
+Solo la Regla 3 podía activarla y dio 0.5. Por tanto: grado = 0.5
+Entonces, después de evaluar todas las reglas, el sistema nos dice:
+• 0% seguro de que la propina debe ser BAJA
+• 50% seguro de que la propina debe ser MEDIA
+• 50% seguro de que la propina debe ser ALTA
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Paso 6: Defuzzificación
+Centroides: 
+BAJA=5%, 
+MEDIA=12.5%, 
+ALTA=20%
+Propina = (0×5 + 0.5×12.5 + 0.5×20) / (0 + 0.5 + 0.5)
+Propina = (0 + 6.25 + 10) / 1
+Propina = 16.25%
+Resultado: 
+Se sugiere una propina del 16.25%5
+DefuzzificaciónPaso
+Hasta ahora tenemos valores difusos, pero necesitamos un porcentaje específico para dar al cliente. Aquí usamos el método 
+del centroide (centro de gravedad).
+Primero, definimos el valor representativo (centroide) de cada categoría de propina:
+• Propina BAJA : su centro está en 5%
+• Propina MEDIA : su centro está en 12.5%
+• Propina ALTA : su centro está en 20%
+Ahora hacemos un promedio ponderado. Es como si tuviéramos tres personas opinando, cada una con diferente peso:
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Paso 6: Defuzzificación
+Cálculo del numerador (suma ponderada):
+• Contribución de BAJA: 0 × 5% = 0
+• Contribución de MEDIA: 0.5 × 12.5% = 6.25
+• Contribución de ALTA: 0.5 × 20% = 10
+• Suma total: 0 + 6.25 + 10 = 16.25
+Cálculo del denominador (suma de pesos):
+• Peso de BAJA: 0
+• Peso de MEDIA: 0.5
+• Peso de ALTA: 0.5
+• Suma total: 0 + 0.5 + 0.5 = 1
+Resultado final:
+Propina = 16.25 / 1 = 16.25%
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+Interpretación
+El sistema sugiere dejar una propina del 16.25%.
+Este resultado tiene mucho sentido si lo analizamos:
+• El servicio fue 7/10 (bueno pero no excelente)
+• La comida fue 8/10 (muy buena)
+• El 16.25% está justo entre el rango MEDIO (12.5%) y ALTO (20%)
+El sistema capturó perfectamente la ambigüedad: no fue suficientemente bueno para propina alta 
+(que sería 20% o más), pero fue mejor que lo regular (que sería 12.5%). El valor de 16.25% refleja 
+que el sistema está dividido 50-50 entre propina media y alta, exactamente como pensaría un 
+humano en esta situación.
+Si la comida hubiera sido 10/10 y el servicio 10/10, ambos serían completamente BUENOS, la Regla 
+3 se activaría con grado 1.0, y la propina resultante sería cercana al 20%. Por el contrario, si ambos 
+hubieran sido malos, la propina estaría cerca del 5%.
+Este es el poder de los sistemas difusos: manejan la incertidumbre y las situaciones intermedias de 
+forma natural y razonable.
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+LÓGICA DIFUSA EN INTELIGENCIA ARTIFICIAL
+En la inteligencia artificial, la lógica difusa se encarga de analizar información de la realidad en una 
+escala entre lo verdadero y lo falso y manipula conceptos vagos, por ejemplo: caliente, húmedo o 
+despacio. Esto permite a los ingenieros y expertos construir dispositivos que juzguen la información 
+de una manera determinada y actúen tras interpretar esa información.
+En concreto, la lógica borrosa o difusa se encarga de resolver una variedad de problemas 
+estrictamente relacionados con el control de procesos industriales complejos y sistemas de decisión. 
+Éstos sistemas tratan de imitar la forma de tomar decisiones de los humanos, en este caso además de 
+tomar decisiones más rápidamente, lo hacen según la proximidad de los valores de verdad a 0 o a 1, 
+es decir, a "completamente falso" o "completamente verdadero". Un ejemplo de decisión sería: Si 
+hace muchísimo calor, entonces pongo el aire acondicionado al máximo
+Existen algunos lenguajes de programación lógica, como PROLOG, que han incorporado lógica difusa 
+en sus implementaciones. Aquí podemos observar un ejemplo de implementación en PROLOG:
+if trafico      is reducido 
+and  peatones     is casi  nulo 
+then tiempo-verde is reducido
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+LÓGICA DIFUSA EN INTELIGENCIA ARTIFICIAL
+Con la lógica tradicional, las computadoras sólo pueden trabajar con dos valores, 0 o 1 o verdadero o falso; 
+pero en lógica difusa se emplean métodos matemáticos para describir estados subjetivos, es decir, se asocia 
+un valor concreto para ese estado y según ese valor el computador actúa de una manera u otra dependiendo 
+de cómo esté programado para actuar.
+La lógica difusa es una rama de la inteligencia artificial que le permite a una computadora analizar información 
+del mundo real en una escala entre lo falso y lo verdadero, manipula conceptos vagos, como "caliente" o 
+"húmedo", y permite a los ingenieros construir dispositivos que juzgan la información difícil de definir.
+En Inteligencia artificial, la lógica difusa, o lógica borrosa se utiliza para la resolución de una variedad de 
+problemas, principalmente los relacionados con control de procesos industriales complejos y sistemas de 
+decisión en general, la resolución y la compresión de datos. Los sistemas de lógica difusa están también muy 
+extendidos en la tecnología cotidiana, por ejemplo en cámaras digitales, sistemas de aire acondicionado, 
+lavadoras, etc. Los sistemas basados en lógica difusa imitan la forma en que toman decisiones los humanos, 
+con la ventaja de ser mucho más rápidos. Estos sistemas son generalmente robustos y tolerantes a 
+imprecisiones y ruidos en los datos de entrada. Algunos lenguajes de programación lógica que han 
+incorporado la lógica difusa serían por ejemplo las diversas implementaciones de Fuzzy PROLOG o el lenguaje 
+Fril.
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+LÓGICA DIFUSA EN INTELIGENCIA ARTIFICIAL
+Consiste en la aplicación de la lógica difusa con la intención de 
+imitar el razonamiento humano en la programación de 
+computadoras. Con la lógica convencional, las computadoras 
+pueden manipular valores estrictamente duales, como 
+verdadero/falso, sí/no o ligado/desligado. En la lógica difusa, se 
+usan modelos matemáticos para representar nociones subjetivas, 
+como caliente/tibio/frío, para valores concretos que puedan ser 
+manipuladas por los ordenadores.
+En este paradigma, también tiene un especial valor la variable del 
+tiempo, ya que los sistemas de control pueden necesitar 
+retroalimentarse en un espacio concreto de tiempo, pueden 
+necesitarse datos anteriores para hacer una evaluación media de la 
+situación en un período anterior.
+
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+VENTAJAS E INCONVENIENTES
+Como principal ventaja, cabe destacar los excelentes resultados que brinda un sistema de control basado en 
+lógica difusa: ofrece salidas de una forma veloz y precisa, disminuyendo así las transiciones de estados 
+fundamentales en el entorno físico que controle. Por ejemplo, si el aire acondicionado se encendiese al llegar a 
+la temperatura de 30°, y la temperatura actual oscilase entre los 29°-30°, nuestro sistema de aire 
+acondicionado estaría encendiéndose y apagándose continuamente, con el gasto energético que ello 
+conllevaría. Si estuviese regulado por lógica difusa, esos 30° no serían ningún umbral, y el sistema de control 
+aprendería a mantener una temperatura estable sin continuos apagados y encendidos.
+También está la indecisión de decantarse bien por los expertos o bien por la tecnología (principalmente 
+mediante redes neuronales) para reforzar las reglas heurísticas iniciales de cualquier sistema de control basado 
+en este tipo de lógica.
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+VENTAJAS E INCONVENIENTES
+1. Manejan incertidumbre y ambigüedad
+Permiten trabajar con información imprecisa, incompleta o subjetiva
+(ej.: “temperatura alta”, “velocidad baja”).
+2. Imitan el razonamiento humano
+Usan reglas tipo “SI … ENTONCES …”, fáciles de interpretar y diseñar.
+3. Simplicidad conceptual
+Aunque representen comportamientos complejos, el modelo es 
+intuitivo.
+4. Robustez ante ruido
+Los cambios bruscos en los datos no provocan decisiones extremas.
+5. No requieren un modelo matemático preciso
+A diferencia de control PID o modelamiento físico, basta con 
+conocimiento experto.
+6. Fáciles de implementar
+En microcontroladores, PLCs, MATLAB, Python, etc.
+7. Apropiados para sistemas no lineales
+Pueden manejar comportamientos complejos sin ecuaciones 
+complicadas.
+8. Alta interpretabilidad
+Es posible explicar por qué tomó cierta decisión (a diferencia de redes 
+neuronales).
+VENTAJAS INCONVENIENTES
+1. Diseño manual puede ser complicado
+Definir funciones de pertenencia y reglas correctas puede requerir 
+experiencia.
+2. Escala mal con muchas variables
+Aumenta mucho el número de reglas:
+2 variables → fácil
+5 variables → decenas o cientos de reglas
+10 variables → miles de reglas
+Lo que complica el diseño y el cálculo.
+3. No aprenden por sí mismos
+A menos que se combinen con aprendizaje (ANFIS, neuro-fuzzy).
+Un sistema fuzzy puro no se ajusta automáticamente a los datos.
+4. Difícil optimizar manualmente
+Ajustar las MFs para obtener el mejor desempeño requiere ensayo y 
+error.
+5. Pueden ser imprecisos en decisiones críticas
+Para sistemas que exigen precisión exacta o cálculos estrictos (ej. 
+ingeniería estructural).
+6. Defuzzificación puede ser costosa
+En algunos sistemas embebidos, el cálculo del centroide o discretización 
+puede ser pesado.
+7. La salida depende de cómo se definan reglas y MFs
+Mal diseño → malas decisiones
+El sistema no detecta reglas contradictorias o mal definidas.
+FACULTAD DE 
+INGENIERIA 
+ESTADÍSTICA E 
+INFORMÁTICA
+UNIVERSIDAD NACIONAL DEL ALTIPLANO
+FACULTAD DE INGENIERÍA ESTADÍSTICA E INFORMÁTICA
+PROGRAMA DE ESTUDIOS DE INGENIERÍA ESTADÍSTICA E INFORMÁTICA
+GRACIAS
+100%
+ZeT

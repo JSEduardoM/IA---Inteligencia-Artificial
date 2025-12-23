@@ -1,0 +1,291 @@
+1. Redes Neuronales Convolucionales (CNN) 
+Una CNN es una red diseñada para procesar datos con estructura espacial (imágenes). 
+Sus ideas clave: 
+• Convoluciones: filtros locales que detectan características (bordes, texturas). 
+• Compartir pesos: mismo filtro aplicado en toda la imagen. 
+• Pooling / subsampling: reduce resolución y extrae invariancias. 
+• Encoders / decoders: para compactar información (representación latente) y 
+reconstruirla (autoencoders). 
+• Entrenamiento por descenso de gradiente usando backpropagación. 
+ 
+2. Operaciones fundamentales — definiciones y fórmulas 
+2.1 Convolución 2D discreta (correlación en práctica de DL) 
+Para una entrada X y un kernel K (sin rotación en la implementación típica), la 
+operación en la posición (i,j) es: 
+ 
+Si hay múltiples canales, índice de canales c: 
+ 
+Donde o es el canal de salida (filtro). 
+Tamaño de salida (sin usar dilatación): 
+ 
+con: kernel k, padding p, stride s. 
+ 
+2.2 Activaciones 
+ReLU: 
+
+ 
+Sigmoid: 
+ 
+Softmax (vector de logits z): 
+ 
+2.3 Pérdidas (loss) 
+• Cross-entropy (clasificación, logits + softmax): 
+Para etiqueta índice y y logits z: 
+ 
+• MSE (reconstrucción): 
+ 
+2.4 Batch Normalization (por canal) 
+Dado mini-batch de activaciones xi: 
+ 
+Normalización y reescalado: 
+
+ 
+con γ, β parámetros a entrenar. 
+3. Forward / Backward en convolución — fórmulas de gradientes  
+Supongamos salida Y=X∗K (operación conv/correlación), pérdida L(Y). 
+Denotemos gradiente de salida  
+• Gradiente respecto al kernel : 
+ 
+Es decir, correlación entre entrada X y gradiente GY. 
+• Gradiente respecto a la entrada X:
+ 
+equivalente a convolución del gradiente de salida con el kernel rotado 180º 
+(según conv vs correlación). 
+Estos son los pasos que el autograd realiza internamente. 
+4. Algoritmos de optimización (fórmulas) 
+4.1 SGD (descenso gradiente estocástico) 
+Parámetro θ, gradiente  
+ 
+Con momentum 
+
+ 
+4.2 Adam (resumen) 
+ 
+5. Arquitecturas típicas y bloques 
+• ConvBlock: Conv2D → BatchNorm → ReLU → MaxPool 
+• Residual Block (ResNet): conv → conv + skip connection 
+• Encoder (clasificación): series de ConvBlocks, flatten, FC 
+• Decoder (reconstrucción): ConvTranspose2D / Upsample + Conv2D para 
+recuperar resolución 
+• Autoencoder convolucional: encoder ↔ bottleneck ↔ decoder 
+6. Algoritmo general de entrenamiento (pseudocódigo) 
+INICIALIZA pesos θ aleatoriamente 
+PARA epoch = 1 ... N_epochs: 
+    BARRER minibatches (X_batch, y_batch) del dataset: 
+        # Forward 
+        Y_pred = Modelo_forward(X_batch; θ) 
+        loss = Loss(Y_pred, y_batch) 
+ 
+        # Backward (calcula gradientes) 
+        G = backward(loss)  # ∂L/∂θ para cada parámetro 
+ 
+        # Update (SGD/Adam) 
+        θ = Optimizer_update(θ, G) 
+ 
+    EVALUAR en conjunto de validación 
+    (opcional) ajustar tasa de aprendizaje, early-stopping 
+ 
+7. Ejemplo numérico 1  
+Reconocimiento (clasificación) (cálculos manuales) 
+
+Objetivo: una CNN muy pequeña en entrada 4×4 (un canal), kernel 2×2, stride 1, 
+padding 0, seguida de una capa fully-connected (softmax) para 2 clases. Hacemos un 
+forward y un backward manual. 
+ 
+Datos y parámetros (simples y pequeños) 
+ 
+• Entrada X (1 canal) 4×4: 
+ 
+ 
+• Kernel K (1 filtro, 2×2):  
+ 
+• Convolución produce Y de tamaño (4−2+1) =3  → 3×3. 
+• Después: aplica ReLU, luego flatten y una capa FC de salida con pesos W para 2 
+clases. 
+Supongamos FC: entrada 9 (3×3 flatten) → 2 salidas. Definimos W y bias c simples: 
+ 
+(es decir, fila por clase), biases c = [0, 0]. 
+• Etiqueta verdadera: clase 1 (índice 0) — usamos cross-entropy. 
+ 
+Paso A: Forward — convolución (manual) 
+ 
+Calculamos cada posición (indices i=0..2, j=0..2). 
+1. i=0, j=0 
+ 
+2. i=0, j=1 
+ 
+3. i=0, j=2 
+ 
+4. i=1, j=0 
+
+ 
+5. i=1, j=1 
+ 
+6. i=1, j=2 
+ 
+7. i=2, j=0 
+ 
+8. i=2, j=1 
+ 
+9. i=2, j=2 
+ 
+ 
+Entonces la matriz Yes: 
+ 
+Paso B: ReLU 
+ 
+Aplicamos ReLU: Z = max(0, Y) 
+ 
+ 
+Paso C: Flatten y FC (logits) 
+Flatten z en vector de 9 elementos (orden fila mayor): 
+ 
+ 
+Calculamos logits s = Wz + c 
+ 
+
+ 
+ 
+Paso D: Softmax → probabilidades 
+Softmax: 
+ 
+Calculemos numéricamente (paso a paso): 
+• e1≈2.718281828  
+• e−3≈0.049787068 
+• Denominador D = 2.718281828+0.049787068=2.768068896 
+Entonces: 
+p1  ≈ 2.718281828 / 2.768068896 ≈ 0.98197 (≈0.98197)  
+p2 ≈ 0.01803  
+(He hecho la división con al menos 5 cifras: 2.718281828 / 2.768068896=0.981972… 
+ 
+Paso E: Loss (cross-entropy) — etiqueta verdadera clase 1 (índice 0) 
+ 
+L = −log p1 ≈ −log (0.981972) ≈ 0.01817 
+(Usé log natural: log (0.981972)≈−0.01817) 
+ 
+Paso F: Backward (gradientes básicos) 
+Queremos gradientes respecto a logits sss: para cross-entropy con softmax y etiqueta 
+one-hot (y = [1,0]): 
+ 
+ 
+(Nota: suman 0)  
+ 
+Gradiente respecto a pesos 
+
+ 
+ 
+Para la primera fila (clase 1): grad = (p1−1)⋅z. Como p1−1≈−0.018028, y 
+z=[0,0,0,0,1,3,2,0,0]: 
+ 
+Primera fila gradiente vector: 
+ 
+Segunda fila gradiente: 
+ 
+Gradientes biases son 
+ 
+ 
+Si quisiéramos gradientes hacia la capa convolucional, propagaríamos 
+ 
+ 
+Con ese vector de 9 elementos se reconstruyen las posiciones en la 3×3 y se multiplican 
+por la derivada de ReLU (0 donde Y≤0, 1 donde Y>0) y luego se calculan ∂L/∂K 
+usando la correlación entre entrada X y ese gradiente (ver fórmulas en la sección 3). 
+ 
+Con esto se tie e un ejemplo completo forward+loss+primeros gradientes manuales. 
+ 
+ 
+8. Ejemplo numérico 2  
+Reconstrucción (Autoencoder convolucional) (concepto + ejemplo simple 
+de upsampling) 
+ 
+Queremos ilustrar cómo funciona un encoder→decoder con una imagen pequeña 4×4 
+(monocanal). Haremos un encoder que reduzca a 2×2 y decoder que reconstruya a 4×4. 
+Arquitectura (muy simple) 
+• Encoder: Conv2D con kernel 2×2, stride 2 (downsample por 2). Entrada 4×4 → 
+salida 2×2 (feature map de 1 canal). 
+• Decoder: ConvTranspose2D (o upsample + conv) que lleva 2×2 → 4×4. 
+Parámetros 
+• Encoder kernel 
+ 
+• Decoder kernel 
+
+ 
+ 
+Entrada X 4×4 (valores en [0,1] por simplicidad): 
+ 
+ 
+Encoder forward (stride 2) 
+Con stride 2, las posiciones en salida E[i, j] corresponden a patches 2×2 no solapadas: 
+ 
+Entonces el bottleneck E: 
+ 
+(opcional) aplicamos ReLU — todos no negativos, se mantienen iguales. 
+Decoder (ConvTranspose / upsample) 
+ConvTranspose (concepto): cada valor del mapa 2×2 se "expande" según kernel y se 
+suman las superposiciones. 
+Usamos Kd=0.5⋅I2x2  (simplificado), stride 2, output 4×4. 
+ 
+
+Sumamos contribuciones (empezando con matriz de ceros 4×4): 
+• Contribución E[0,0]: 
+ 
+• Contribución E[1, 0] (en filas 2..3, cols 0..1): 
+ 
+• Contribución E[1, 1] (filas 2..3, cols 2..3): 
+ 
+Sumando todo, reconstrucción  : 
+ 
+Comparémoslo con X: 
+ 
+Notarás que  es una aproximación borrosa / suavizada — eso es típico con autoencoders 
+sencillos. Para mejorar se entrena optimizando MSE con muchos ejemplos y kernels 
+aprendidos. 
+ 
+
+Pérdida MSE (ejemplo numérico) 
+ 
+Calculemos diferencias elemento a elemento (sólo algunos para ilustrar): 
+• (0,0) : (1 − 0.5)2  = 0.25  
+• (0,3) : (1 − 0)2  = 1  
+• (1,2) : (1 − 0)2  = 1 
+• (2,0) : (1 − 1)2  = 0 
+• (3,3) : (1 − 0.5)2 = 0.25  
+Suma parcial: 0.25 + 1 + 1 + 0 + 0.25 = 2.5. Si sumas todas las 16 diferencias y divides 
+por 16 obtendrás el MSE. (Puedes repetir cada término con calma si quieres total exacto 
+— sigue el mismo proceso aritmético). 
+Para optimizar, usaríamos gradientes de MSE respecto a kernels Kd,Ke y 
+actualizaríamos con Adam/SGD. 
+9. Derivadas paso a paso para la convolución (esquemático) 
+ 
+10. Prácticas recomendadas (resumen rápido) 
+• Normaliza entradas (por canal: (x−μ)/σ. 
+• Inicialización He/Xavier según activación. 
+• Data augmentation (flip, crop, jitter) para robustez. 
+• Monitorea train/val loss y accuracy; usa early stopping. 
+• Para datasets pequeños: transfer learning (fijar capas iniciales de una red 
+preentrenada). 
+• Para reconstrucción: usar regularizaciones (weight decay), técnicas como skip 
+connections (U-Net) para mejores reconstrucciones detalladas. 
+11. Pseudocódigo completo (sin Python) — entrenamiento CNN 
+FUNCION TrainCNN(dataset, modelo, epochs, batch_size, lr): 
+    OPTIM = Adam(modelo.params, lr) 
+    PARA epoch = 1..epochs: 
+        SHUFFLE(dataset.train) 
+
+        PARA cada batch (X_batch, y_batch) en dataset.train: 
+            # Forward 
+            outputs = modelo.forward(X_batch) 
+            loss = Loss(outputs, y_batch) 
+ 
+            # Backward 
+            grads = modelo.backward(loss) 
+ 
+            # Update 
+            OPTIM.step(modelo.params, grads) 
+ 
+        # Evaluar en validación 
+        val_metrics = Evaluate(modelo, dataset.val) 
+        IMPRIMIR(epoch, loss, val_metrics) 
+    FIN 
+FIN 
+ 
